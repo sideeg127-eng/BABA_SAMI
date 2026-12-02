@@ -26,11 +26,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #fdf2e9;
-            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
             margin-bottom: 15px;
         }
-        h2 {
+        h1 {
             color: #d35400;
             margin: 0;
             font-size: 22px;
@@ -39,20 +39,37 @@
             background: #fdf2e9;
             color: #d35400;
             padding: 6px 12px;
-            border-radius: 20px;
+            border-radius: 8px;
             font-weight: bold;
             font-size: 13px;
             border: 1px solid #f5cba7;
         }
-        .admin-bar {
+        .mode-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #2c3e50;
-            color: white;
+            background: #eef2f3;
             padding: 10px 15px;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .mode-text {
+            font-weight: bold;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        .btn-admin-toggle {
+            background-color: #34495e;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-admin-toggle.logout {
+            background-color: #c0392b;
         }
         .admin-panel {
             display: none;
@@ -65,25 +82,44 @@
         .admin-panel.active {
             display: block;
         }
+        .admin-panel h3 {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+        }
+        .security-box {
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .security-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #34495e;
+        }
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 20px;
         }
         .stat-box {
-            background: #fdf2e9;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
             padding: 12px;
             border-radius: 8px;
             text-align: center;
-            border: 1px solid #f5cba7;
         }
         .stat-box.full {
             grid-column: span 2;
-            background: #eafaf1;
-            border-color: #a9dfbf;
+            background: #e8f5e9;
+            border-color: #c8e6c9;
         }
-        .stat-title {
+        .stat-label {
             font-size: 13px;
             color: #666;
             margin-bottom: 4px;
@@ -93,118 +129,219 @@
             font-weight: bold;
             color: #2c3e50;
         }
+        .stat-box.full .stat-value {
+            color: #2e7d32;
+            font-size: 24px;
+        }
         .input-group {
+            display: flex;
+            gap: 10px;
             margin-bottom: 12px;
         }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            font-size: 14px;
+        .input-group-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
         }
-        input {
-            width: 100%;
+        input, select {
+            flex: 1;
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 6px;
-            font-size: 15px;
+            font-size: 14px;
+            width: 100%;
             box-sizing: border-box;
         }
-        .shortcuts {
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+        }
+        .quick-buttons {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
             margin-bottom: 15px;
         }
-        @media (min-width: 420px) {
-            .shortcuts {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
         button {
-            padding: 11px 8px;
+            padding: 12px 6px;
             border: none;
-            border-radius: 6px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: opacity 0.2s, background 0.2s;
+            transition: background 0.2s;
         }
-        button:hover {
-            opacity: 0.9;
-        }
-        .btn-shortcut {
+        .btn-weight {
             background-color: #e67e22;
             color: white;
         }
-        .btn-admin {
-            background-color: #3498db;
-            color: white;
-            padding: 6px 12px;
-            font-size: 13px;
+        .btn-weight:hover {
+            background-color: #d35400;
         }
-        .btn-logout {
-            background-color: #e74c3c;
+        .btn-custom {
+            background-color: #2980b9;
             color: white;
-            padding: 6px 12px;
-            font-size: 13px;
+            padding: 10px 18px;
+            font-size: 15px;
         }
-        .btn-print {
+        .btn-save {
             background-color: #27ae60;
             color: white;
             width: 100%;
+            padding: 10px;
+            font-size: 14px;
+        }
+        .btn-save:hover {
+            background-color: #219653;
+        }
+        .btn-action {
+            width: 100%;
             margin-top: 10px;
-            font-size: 16px;
+            padding: 12px;
+            font-size: 15px;
+        }
+        .btn-reprint {
+            background-color: #27ae60;
+            color: white;
         }
         .btn-reset {
             background-color: #c0392b;
             color: white;
-            width: 100%;
-            margin-top: 10px;
-            font-size: 14px;
-            padding: 9px;
         }
         .history-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
             font-size: 13px;
+            background: #fff;
         }
         .history-table th, .history-table td {
             border: 1px solid #ddd;
-            padding: 6px;
+            padding: 8px;
             text-align: center;
         }
         .history-table th {
-            background-color: #2c3e50;
-            color: white;
+            background: #f1f2f6;
+            color: #333;
         }
-        .archive-summary {
+        .day-summary-card {
             background: #fff;
+            border: 1px solid #dce1e5;
             padding: 10px;
             border-radius: 6px;
-            border: 1px solid #ccc;
             margin-top: 10px;
-            font-size: 14px;
+            font-size: 13px;
         }
-        #receipt {
+
+        /* نافذة تسجيل الدخول والاستعادة */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .modal-box h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 18px;
+            text-align: center;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-cancel {
+            background-color: #95a5a6;
+            color: white;
+            flex: 1;
+            padding: 10px;
+        }
+        .btn-confirm {
+            background-color: #2980b9;
+            color: white;
+            flex: 1;
+            padding: 10px;
+        }
+        .forgot-link {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #d35400;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .error-msg {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        /* تصميم الفاتورة للطباعة الحرارية */
+        #receipt-print {
             display: none;
         }
         @media print {
             body * {
                 visibility: hidden;
             }
-            #receipt, #receipt * {
+            #receipt-print, #receipt-print * {
                 visibility: visible;
             }
-            #receipt {
+            #receipt-print {
                 display: block;
                 position: absolute;
                 left: 0;
                 top: 0;
                 width: 100%;
                 text-align: center;
+                font-family: 'Courier New', Courier, monospace;
                 padding: 10px;
+            }
+            .receipt-header {
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+            .receipt-order {
+                font-size: 24px;
+                font-weight: bold;
+                border-top: 1px dashed #000;
+                border-bottom: 1px dashed #000;
+                padding: 8px 0;
+                margin: 10px 0;
+            }
+            .receipt-details {
+                font-size: 16px;
+                margin: 6px 0;
+            }
+            .receipt-total {
+                font-size: 20px;
+                font-weight: bold;
+                margin-top: 12px;
+                border-top: 1px dashed #000;
+                padding-top: 8px;
             }
         }
     </style>
@@ -213,99 +350,142 @@
 
 <div class="container">
     <div class="header-bar">
-        <h2>حلويات بابا سامي</h2>
-        <div class="date-badge" id="todayDateBadge"></div>
+        <h1>حلويات بابا سامي</h1>
+        <div class="date-badge" id="currentDateBadge">تاريخ اليوم: --/--/----</div>
     </div>
 
     <!-- شريط تسجيل دخول الأدمن -->
-    <div class="admin-bar">
-        <span id="adminStatusText">وضع الكاشير (البيع والطباعة)</span>
-        <button id="adminToggleBtn" class="btn-admin" onclick="toggleAdminAuth()">دخول الأدمن</button>
+    <div class="mode-bar">
+        <span class="mode-text" id="modeIndicator">وضع الكاشير (البيع والطباعة)</span>
+        <button class="btn-admin-toggle" id="adminToggleBtn" onclick="toggleAdminAuth()">دخول الأدمن</button>
     </div>
 
     <!-- لوحة تحكم الأدمن (مخفية افتراضياً) -->
-    <div id="adminPanel" class="admin-panel">
-        <h3 style="margin-top: 0; color: #2c3e50; font-size: 16px;">⚙️ إعدادات الأدمن والتقويم</h3>
-        
+    <div class="admin-panel" id="adminPanel">
+        <h3>⚙️ إعدادات الأدمن والتقويم</h3>
+        <div class="section-title">إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو لليوم:</div>
         <div class="input-group">
-            <label>إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو لليوم:</label>
-            <div style="display: flex; gap: 10px;">
-                <input type="number" id="initialWeight" placeholder="الوزن الصافي (مثلاً 50)" step="0.01" onchange="setInitialData()">
-                <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
+            <input type="number" id="initialWeight" placeholder="الوزن الصافي (مثلاً 50)" step="0.01" onchange="setInitialData()">
+            <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
+        </div>
+
+        <!-- إدارة كلمة المرور وأسئلة الأمان -->
+        <div class="security-box">
+            <h4>🔐 الأمان وتغيير كلمة مرور الأدمن</h4>
+            <div class="input-group">
+                <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
+                <input type="password" id="confirmAdminPass" placeholder="تأكيد كلمة المرور">
             </div>
+            <button class="btn-save" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
+
+            <h4 style="margin-top: 15px;">❓ إعداد سؤال الأمان (لاستعادة كلمة المرور)</h4>
+            <div class="input-group-col">
+                <select id="securityQuestionSelect">
+                    <option value="ما هو اسم أول مدرسة درست بها؟">ما هو اسم أول مدرسة درست بها؟</option>
+                    <option value="ما هو اسم مدينتك المفضلة؟">ما هو اسم مدينتك المفضلة؟</option>
+                    <option value="ما هو اسم حيوانك الأليف المفضل؟">ما هو اسم حيوانك الأليف المفضل؟</option>
+                    <option value="ما هو اسم صديق طفولتك المفضل؟">ما هو اسم صديق طفولتك المفضل؟</option>
+                </select>
+                <input type="text" id="securityAnswerInput" placeholder="اكتب إجابة سؤال الأمان هنا">
+            </div>
+            <button class="btn-save" onclick="saveSecurityQuestion()">حفظ سؤال الأمان</button>
         </div>
 
-        <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
-
+        <div class="section-title" style="margin-top: 18px;">📅 تقويم مراجعة المبيعات حسب التاريخ:</div>
         <div class="input-group">
-            <label>📅 تقويم مراجعة المبيعات حسب التاريخ:</label>
             <input type="date" id="historyDatePicker" onchange="loadArchiveByDate()">
-            <div id="archiveDetails" class="archive-summary"></div>
         </div>
+        <div id="archiveDisplayArea"></div>
 
-        <button class="btn-reset" onclick="resetSelectedDay()">تصفير حسابات اليوم المحدد</button>
+        <button class="btn-action btn-reset" onclick="resetSelectedDayData()">تصفير حسابات اليوم المحدد</button>
     </div>
 
-    <!-- إحصائيات اليوم الحالي -->
+    <!-- الإحصائيات الفورية -->
     <div class="stats-grid">
         <div class="stat-box">
-            <div class="stat-title">الوزن الصافي المتبقي</div>
+            <div class="stat-label">الوزن الصافي المتبقي</div>
             <div class="stat-value" id="netWeightDisplay">0 كجم</div>
         </div>
         <div class="stat-box">
-            <div class="stat-title">إجمالي الوزن المباع</div>
+            <div class="stat-label">إجمالي الوزن المباع</div>
             <div class="stat-value" id="soldWeightDisplay">0 كجم</div>
         </div>
         <div class="stat-box full">
-            <div class="stat-title">مجموع الأموال المتوقعة في الصندوق</div>
+            <div class="stat-label">مجموع الأموال المتوقعة في الصندوق</div>
             <div class="stat-value" id="totalCashDisplay">0.00</div>
         </div>
     </div>
 
-    <!-- اختصارات البيع السريع -->
-    <label>اختصارات البيع السريع وطباعة الفاتورة:</label>
-    <div class="shortcuts">
-        <button class="btn-shortcut" onclick="sellItem(0.25)">ربع (0.25)</button>
-        <button class="btn-shortcut" onclick="sellItem(0.5)">نصف (0.5)</button>
-        <button class="btn-shortcut" onclick="sellItem(0.75)">ثلاثة أرباع (0.75)</button>
-        <button class="btn-shortcut" onclick="sellItem(1)">1 كيلو</button>
-        <button class="btn-shortcut" onclick="sellItem(1.25)">كيلو وربع (1.25)</button>
-        <button class="btn-shortcut" onclick="sellItem(1.5)">كيلو ونصف (1.5)</button>
-        <button class="btn-shortcut" onclick="sellItem(1.75)">كيلو و3/4 (1.75)</button>
-        <button class="btn-shortcut" onclick="sellItem(2)">2 كيلو</button>
+    <!-- أزرار الاختصارات السريعة -->
+    <div class="section-title">اختصارات البيع السريع وطباعة الفاتورة:</div>
+    <div class="quick-buttons">
+        <button class="btn-weight" onclick="processSale(0.25)">ربع (0.25)</button>
+        <button class="btn-weight" onclick="processSale(0.5)">نصف (0.5)</button>
+        <button class="btn-weight" onclick="processSale(0.75)">ثلاثة أرباع (0.75)</button>
+        <button class="btn-weight" onclick="processSale(1)">1 كيلو</button>
+        <button class="btn-weight" onclick="processSale(1.25)">كيلو وربع (1.25)</button>
+        <button class="btn-weight" onclick="processSale(1.5)">كيلو ونصف (1.5)</button>
+        <button class="btn-weight" onclick="processSale(1.75)">كيلو و3/4 (1.75)</button>
+        <button class="btn-weight" onclick="processSale(2)">2 كيلو</button>
     </div>
 
-    <!-- وزن مخصص -->
+    <!-- إدخال وزن مخصص -->
+    <div class="section-title">أو أدخل وزن مخصص (كجم):</div>
     <div class="input-group">
-        <label>أو أدخل وزن مخصص (كجم):</label>
-        <div style="display: flex; gap: 10px;">
-            <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
-            <button class="btn-shortcut" style="width: 35%;" onclick="sellCustom()">بيع</button>
-        </div>
+        <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
+        <button class="btn-custom" onclick="processCustomSale()">بيع</button>
     </div>
 
-    <button class="btn-print" onclick="printLastReceipt()">طباعة آخر فاتورة</button>
+    <!-- إعادة طباعة الفاتورة -->
+    <button class="btn-action btn-reprint" onclick="reprintLast()">طباعة آخر فاتورة</button>
 </div>
 
-<!-- قالب الفاتورة للطباعة -->
-<div id="receipt">
-    <h2>حلويات بابا سامي</h2>
-    <h3>رقم الطلب: #<span id="recOrderNum"></span></h3>
-    <p>--------------------------------</p>
-    <p>التاريخ: <span id="recDate"></span></p>
-    <p>الوزن المباع: <strong id="recWeight"></strong> كجم</p>
-    <p>سعر الكيلو: <strong id="recPrice"></strong></p>
-    <p>--------------------------------</p>
-    <h3>الإجمالي المطلوب: <span id="recTotal"></span></h3>
-    <p>شكراً لزيارتكم!</p>
+<!-- نافذة تسجيل دخول الأدمن واستعادة كلمة المرور -->
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box" id="loginView">
+        <h3>دخول لوحة تحكم الأدمن</h3>
+        <input type="password" id="loginPassInput" placeholder="أدخل كلمة المرور">
+        <div class="error-msg" id="loginErrorMsg">كلمة المرور غير صحيحة!</div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeAuthModal()">إلغاء</button>
+            <button class="btn-confirm" onclick="verifyLogin()">دخول</button>
+        </div>
+        <span class="forgot-link" onclick="switchToRecoveryView()">نسيت كلمة المرور؟</span>
+    </div>
+
+    <div class="modal-box" id="recoveryView" style="display: none;">
+        <h3>استعادة كلمة المرور</h3>
+        <p style="font-size: 13px; color: #555; margin-bottom: 10px;" id="recoveryQuestionText">السؤال:</p>
+        <input type="text" id="recoveryAnswerInput" placeholder="أدخل إجابة سؤال الأمان">
+        <input type="password" id="resetNewPassInput" placeholder="كلمة المرور الجديدة" style="margin-top: 10px;">
+        <div class="error-msg" id="recoveryErrorMsg">إجابة الأمان غير صحيحة أو لم يتم إعداد سؤال أمان!</div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="switchToLoginView()">رجوع</button>
+            <button class="btn-confirm" onclick="verifyRecovery()">تعيين ودخول</button>
+        </div>
+    </div>
+</div>
+
+<!-- قالب الفاتورة المخفي للطباعة -->
+<div id="receipt-print">
+    <div class="receipt-header">حلويات بابا سامي</div>
+    <div class="receipt-order" id="print-order-num">رقم الطلب: 1#</div>
+    <div class="receipt-details" id="print-date">التاريخ: --/--/----</div>
+    <div class="receipt-details" id="print-weight">الوزن المباع: 0 كجم</div>
+    <div class="receipt-details" id="print-price">سعر الكيلو: 0</div>
+    <div class="receipt-total" id="print-total">الإجمالي المطلوب: 0.00</div>
+    <div style="margin-top: 15px; font-size: 14px;">شكراً لزيارتكم!</div>
 </div>
 
 <script>
-    // كلمة مرور الأدمن الافتراضية (يمكنك تعديلها هنا)
-    const ADMIN_PASS = "1234";
+    // كلمة المرور الدائمة الثابتة (Master Password)
+    const MASTER_PASS = "sideeg127";
+    // كلمة المرور الافتراضية عند التشغيل لأول مرة
+    const DEFAULT_PASS = "1234";
+
     let isAdmin = false;
 
-    // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD حسب التوقيت المحلي
+    // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD
     function getTodayKey() {
         const now = new Date();
         const year = now.getFullYear();
@@ -314,214 +494,98 @@
         return `${year}-${month}-${day}`;
     }
 
-    const todayKey = getTodayKey();
-    document.getElementById('todayDateBadge').innerText = "تاريخ اليوم: " + todayKey;
-    document.getElementById('historyDatePicker').value = todayKey;
+    // تنسيق التاريخ للعرض بالعربية
+    function formatDisplayDate(dateStr) {
+        const parts = dateStr.split('-');
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
 
-    // تحميل قاعدة بيانات المبيعات التاريخية من LocalStorage
+    // جلب إعدادات الأمان المحفوظة
+    function getSecurityConfig() {
+        return JSON.parse(localStorage.getItem('babaSamiSecurity')) || {
+            password: DEFAULT_PASS,
+            question: "",
+            answer: ""
+        };
+    }
+
+    // حفظ إعدادات الأمان
+    function saveSecurityConfig(config) {
+        localStorage.setItem('babaSamiSecurity', JSON.stringify(config));
+    }
+
+    // جلب قاعدة بيانات جميع الأيام من الذاكرة المحلية
     let salesDatabase = JSON.parse(localStorage.getItem('babaSamiDB')) || {};
-    let globalPricePerKg = parseFloat(localStorage.getItem('globalPricePerKg')) || 0;
+    const todayKey = getTodayKey();
 
-    // التأكد من وجود سجل لليوم الحالي
+    // تهيئة سجل اليوم إذا لم يكن موجوداً
     if (!salesDatabase[todayKey]) {
         salesDatabase[todayKey] = {
             netWeight: 0,
             soldWeight: 0,
             totalCash: 0,
+            pricePerKg: 0,
             orderCounter: 0,
             orders: []
         };
     }
 
     let todayData = salesDatabase[todayKey];
+    let lastReceipt = null;
 
-    // تهيئة الحقول عند الفتح
-    document.getElementById('initialWeight').value = todayData.netWeight || '';
-    document.getElementById('pricePerKg').value = globalPricePerKg || '';
-    updateDisplay();
-    loadArchiveByDate();
+    // تهيئة الواجهة عند الفتح
+    window.onload = function() {
+        document.getElementById('currentDateBadge').innerText = `تاريخ اليوم: ${formatDisplayDate(todayKey)}`;
+        document.getElementById('historyDatePicker').value = todayKey;
 
-    // إدارة دخول وخروج الأدمن
+        if (todayData.netWeight > 0 || todayData.soldWeight > 0) {
+            document.getElementById('initialWeight').value = todayData.netWeight;
+        }
+        if (todayData.pricePerKg > 0) {
+            document.getElementById('pricePerKg').value = todayData.pricePerKg;
+        }
+
+        // تحميل سؤال الأمان المحفوظ إن وجد
+        const sec = getSecurityConfig();
+        if (sec.question) {
+            document.getElementById('securityQuestionSelect').value = sec.question;
+        }
+
+        updateDisplay();
+        loadArchiveByDate();
+    };
+
+    // فتح/إغلاق وضع الأدمن
     function toggleAdminAuth() {
         if (!isAdmin) {
-            const pass = prompt("أدخل كلمة مرور الأدمن:");
-            if (pass === ADMIN_PASS) {
-                isAdmin = true;
-                document.getElementById('adminPanel').classList.add('active');
-                document.getElementById('adminStatusText').innerText = "وضع الأدمن (صلاحيات كاملة)";
-                const btn = document.getElementById('adminToggleBtn');
-                btn.innerText = "خروج الأدمن";
-                btn.className = "btn-logout";
-                loadArchiveByDate();
-            } else if (pass !== null) {
-                alert("كلمة المرور غير صحيحة!");
-            }
+            document.getElementById('loginPassInput').value = '';
+            document.getElementById('loginErrorMsg').style.display = 'none';
+            switchToLoginView();
+            document.getElementById('authModal').classList.add('active');
         } else {
             isAdmin = false;
             document.getElementById('adminPanel').classList.remove('active');
-            document.getElementById('adminStatusText').innerText = "وضع الكاشير (البيع والطباعة)";
-            const btn = document.getElementById('adminToggleBtn');
-            btn.innerText = "دخول الأدمن";
-            btn.className = "btn-admin";
+            document.getElementById('modeIndicator').innerText = 'وضع الكاشير (البيع والطباعة)';
+            document.getElementById('adminToggleBtn').innerText = 'دخول الأدمن';
+            document.getElementById('adminToggleBtn').classList.remove('logout');
         }
     }
 
-    // حفظ الإعدادات الافتتاحية (للأدمن فقط)
-    function setInitialData() {
-        if (!isAdmin) return;
-        const initW = parseFloat(document.getElementById('initialWeight').value);
-        const price = parseFloat(document.getElementById('pricePerKg').value);
-
-        if (!isNaN(initW)) {
-            todayData.netWeight = initW;
-        }
-        if (!isNaN(price)) {
-            globalPricePerKg = price;
-            localStorage.setItem('globalPricePerKg', globalPricePerKg);
-        }
-        saveDatabase();
-        updateDisplay();
-        loadArchiveByDate();
+    function closeAuthModal() {
+        document.getElementById('authModal').classList.remove('active');
     }
 
-    // إتمام عملية البيع
-    function sellItem(weight) {
-        if (globalPricePerKg <= 0) {
-            alert('يرجى من الأدمن إدخال سعر الكيلو أولاً!');
-            return;
-        }
-        if (todayData.netWeight < weight) {
-            alert('الوزن الصافي المتبقي لا يكفي لإتمام هذه العملية!');
-            return;
-        }
-
-        todayData.orderCounter += 1;
-        const saleAmount = parseFloat((weight * globalPricePerKg).toFixed(2));
-        todayData.netWeight = parseFloat((todayData.netWeight - weight).toFixed(3));
-        todayData.soldWeight = parseFloat((todayData.soldWeight + weight).toFixed(3));
-        todayData.totalCash = parseFloat((todayData.totalCash + saleAmount).toFixed(2));
-
-        const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        const orderRecord = {
-            orderNum: todayData.orderCounter,
-            time: timeNow,
-            fullDate: new Date().toLocaleString('ar-EG'),
-            weight: weight,
-            price: globalPricePerKg,
-            total: saleAmount
-        };
-
-        todayData.orders.push(orderRecord);
-        saveDatabase();
-        updateDisplay();
-        if (isAdmin) loadArchiveByDate();
-
-        prepareReceipt(orderRecord);
-        window.print();
+    function switchToLoginView() {
+        document.getElementById('loginView').style.display = 'block';
+        document.getElementById('recoveryView').style.display = 'none';
     }
 
-    function sellCustom() {
-        const customW = parseFloat(document.getElementById('customWeight').value);
-        if (isNaN(customW) || customW <= 0) {
-            alert('يرجى إدخال وزن صحيح.');
-            return;
-        }
-        sellItem(customW);
-        document.getElementById('customWeight').value = '';
-    }
+    function switchToRecoveryView() {
+        const sec = getSecurityConfig();
+        document.getElementById('recoveryErrorMsg').style.display = 'none';
+        document.getElementById('recoveryAnswerInput').value = '';
+        document.getElementById('resetNewPassInput').value = '';
 
-    function prepareReceipt(order) {
-        document.getElementById('recOrderNum').innerText = order.orderNum;
-        document.getElementById('recDate').innerText = order.fullDate;
-        document.getElementById('recWeight').innerText = order.weight;
-        document.getElementById('recPrice').innerText = order.price;
-        document.getElementById('recTotal').innerText = order.total.toFixed(2);
-    }
-
-    function printLastReceipt() {
-        if (todayData.orders.length === 0) {
-            alert('لا توجد فواتير مسجلة اليوم للطباعة.');
-            return;
-        }
-        const lastOrder = todayData.orders[todayData.orders.length - 1];
-        prepareReceipt(lastOrder);
-        window.print();
-    }
-
-    function updateDisplay() {
-        document.getElementById('netWeightDisplay').innerText = todayData.netWeight + ' كجم';
-        document.getElementById('soldWeightDisplay').innerText = todayData.soldWeight + ' كجم';
-        document.getElementById('totalCashDisplay').innerText = todayData.totalCash.toFixed(2);
-    }
-
-    function saveDatabase() {
-        salesDatabase[todayKey] = todayData;
-        localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
-    }
-
-    // عرض سجل أي تاريخ يختاره الأدمن من التقويم
-    function loadArchiveByDate() {
-        const selectedDate = document.getElementById('historyDatePicker').value;
-        const container = document.getElementById('archiveDetails');
-        const dayRecord = salesDatabase[selectedDate];
-
-        if (!dayRecord || dayRecord.orders.length === 0) {
-            container.innerHTML = `<p style="margin:5px 0; color:#777;">لا توجد مبيعات مسجلة بتاريخ <strong>${selectedDate}</strong>.</p>`;
-            return;
-        }
-
-        let rowsHtml = dayRecord.orders.map(o => `
-            <tr>
-                <td>#${o.orderNum}</td>
-                <td>${o.time}</td>
-                <td>${o.weight} كجم</td>
-                <td>${o.total.toFixed(2)}</td>
-            </tr>
-        `).join('');
-
-        container.innerHTML = `
-            <div><strong>ملخص يوم ${selectedDate}:</strong></div>
-            <div>إجمالي الوزن المباع: <strong>${dayRecord.soldWeight} كجم</strong> | المتبقي: <strong>${dayRecord.netWeight} كجم</strong></div>
-            <div>إجمالي الصندوق: <strong style="color:#27ae60;">${dayRecord.totalCash.toFixed(2)}</strong> (عدد الفواتير: ${dayRecord.orders.length})</div>
-            <div style="max-height: 180px; overflow-y: auto; margin-top: 8px;">
-                <table class="history-table">
-                    <thead>
-                        <tr>
-                            <th>طلب</th>
-                            <th>الوقت</th>
-                            <th>الوزن</th>
-                            <th>المبلغ</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                </table>
-            </div>
-        `;
-    }
-
-    // تصفير حسابات اليوم المحدد (للأدمن فقط)
-    function resetSelectedDay() {
-        if (!isAdmin) return;
-        const selectedDate = document.getElementById('historyDatePicker').value;
-        if (confirm(`هل أنت متأكد من تصفير جميع حسابات وأوزان تاريخ (${selectedDate})؟`)) {
-            salesDatabase[selectedDate] = {
-                netWeight: 0,
-                soldWeight: 0,
-                totalCash: 0,
-                orderCounter: 0,
-                orders: []
-            };
-            localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
-
-            if (selectedDate === todayKey) {
-                todayData = salesDatabase[todayKey];
-                document.getElementById('initialWeight').value = '';
-                updateDisplay();
-            }
-            loadArchiveByDate();
-        }
-    }
-</script>
-
-</body>
-</html>
+        if (!sec.question || !sec.answer) {
+            document.getElementById('recoveryQuestionText').innerText = "لم يتم إعداد سؤال أمان مسبقاً. استخدم كلمة المرور الدائمة للدخول.";
+    
