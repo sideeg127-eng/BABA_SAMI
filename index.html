@@ -49,14 +49,83 @@
         .btn-cancel { background-color: #95a5a6; color: white; flex: 1; padding: 10px; }
         .btn-confirm { background-color: #2980b9; color: white; flex: 1; padding: 10px; }
         .error-msg { color: #c0392b; font-size: 13px; margin-top: 8px; text-align: center; display: none; }
+
+        /* تصميم الفاتورة الحرارية المطور */
         @media print {
             body * { visibility: hidden; }
             #receipt-print, #receipt-print * { visibility: visible; }
-            #receipt-print { display: block !important; position: absolute; left: 0; top: 0; width: 100%; text-align: center; font-family: 'Courier New', Courier, monospace; padding: 10px; }
-            .receipt-header { font-size: 20px; font-weight: bold; margin-bottom: 5px; }
-            .receipt-order { font-size: 24px; font-weight: bold; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 8px 0; margin: 10px 0; }
-            .receipt-details { font-size: 16px; margin: 6px 0; }
-            .receipt-total { font-size: 20px; font-weight: bold; margin-top: 12px; border-top: 1px dashed #000; padding-top: 8px; }
+            #receipt-print {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+                padding: 12px;
+                border: 2px solid #000;
+                font-family: 'Segoe UI', Tahoma, sans-serif;
+                color: #000;
+                box-sizing: border-box;
+            }
+            .rcp-title {
+                font-size: 22px;
+                font-weight: 900;
+                text-align: center;
+                margin-bottom: 2px;
+                letter-spacing: 0.5px;
+            }
+            .rcp-subtitle {
+                font-size: 12px;
+                text-align: center;
+                margin-bottom: 10px;
+                border-bottom: 1px solid #000;
+                padding-bottom: 6px;
+            }
+            .rcp-order-badge {
+                text-align: center;
+                font-size: 20px;
+                font-weight: bold;
+                border: 1.5px dashed #000;
+                padding: 6px;
+                margin: 8px 0;
+                background-color: #f9f9f9;
+            }
+            .rcp-meta {
+                font-size: 13px;
+                margin: 8px 0;
+                border-bottom: 1px dashed #000;
+                padding-bottom: 8px;
+            }
+            .rcp-row {
+                display: flex;
+                justify-content: space-between;
+                margin: 5px 0;
+                font-size: 14px;
+            }
+            .rcp-row strong {
+                font-weight: 700;
+            }
+            .rcp-items {
+                margin: 10px 0;
+            }
+            .rcp-total-box {
+                border-top: 2px solid #000;
+                border-bottom: 2px solid #000;
+                padding: 8px 0;
+                margin-top: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 18px;
+                font-weight: 900;
+            }
+            .rcp-footer {
+                text-align: center;
+                font-size: 12px;
+                margin-top: 12px;
+                line-height: 1.5;
+            }
         }
     </style>
 </head>
@@ -83,7 +152,7 @@
 
         <div class="security-box">
             <h4>🔐 إدارة كلمة المرور</h4>
-            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">يمكنك تغيير كلمة المرور القابلة للتعديل أدناه. كلمة المرور الدائمة (sideeg127) تعمل دائماً.</p>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">يمكنك تغيير كلمة المرور الخاصة بلوحة التحكم أدناه.</p>
             <div class="input-group">
                 <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
                 <input type="password" id="confirmAdminPass" placeholder="تأكيد كلمة المرور">
@@ -139,7 +208,7 @@
 <div class="modal-overlay" id="authModal">
     <div class="modal-box">
         <h3>دخول لوحة تحكم الأدمن</h3>
-        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 10px;">أدخل كلمة المرور (الافتراضية 1234 أو الدائمة).</p>
+        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 10px;">أدخل كلمة المرور للمتابعة.</p>
         <input type="password" id="loginPassInput" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') verifyLogin()">
         <div class="error-msg" id="loginErrorMsg">كلمة المرور غير صحيحة!</div>
         <div class="modal-actions">
@@ -149,14 +218,44 @@
     </div>
 </div>
 
+<!-- قالب الفاتورة المحدث للطباعة الحرارية -->
 <div id="receipt-print" style="display: none;">
-    <div class="receipt-header">حلويات بابا سامي</div>
-    <div class="receipt-order" id="print-order-num">رقم الطلب: 1#</div>
-    <div class="receipt-details" id="print-date">التاريخ: --/--/----</div>
-    <div class="receipt-details" id="print-weight">الوزن المباع: 0 كجم</div>
-    <div class="receipt-details" id="print-price">سعر الكيلو: 0</div>
-    <div class="receipt-total" id="print-total">الإجمالي المطلوب: 0.00</div>
-    <div style="margin-top: 15px; font-size: 14px;">شكراً لزيارتكم!</div>
+    <div class="rcp-title">حلويات بابا سامي</div>
+    <div class="rcp-subtitle">أجود أنواع الحلويات الشرقية والغربية</div>
+
+    <div class="rcp-order-badge" id="print-order-num">رقم الطلب: #1</div>
+
+    <div class="rcp-meta">
+        <div class="rcp-row">
+            <span>التاريخ:</span>
+            <strong id="print-date">--/--/----</strong>
+        </div>
+        <div class="rcp-row">
+            <span>وقت الطباعة:</span>
+            <strong id="print-time">--:--:--</strong>
+        </div>
+    </div>
+
+    <div class="rcp-items">
+        <div class="rcp-row">
+            <span>الكمية / الوزن:</span>
+            <strong id="print-weight">0 كجم</strong>
+        </div>
+        <div class="rcp-row">
+            <span>سعر الكيلو:</span>
+            <strong id="print-price">0.00</strong>
+        </div>
+    </div>
+
+    <div class="rcp-total-box">
+        <span>الإجمالي المطلوب:</span>
+        <span id="print-total">0.00</span>
+    </div>
+
+    <div class="rcp-footer">
+        شكراً لثقتكم وزيارتكم!<br>
+        نتمنى لكم يوماً سعيداً
+    </div>
 </div>
 
 <script>
@@ -175,6 +274,15 @@
     function formatDisplayDate(dateStr) {
         const parts = dateStr.split('-');
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getFormattedPrintTime() {
+        return new Date().toLocaleTimeString('ar-EG', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
     }
 
     function getSecondaryPassword() {
@@ -285,11 +393,18 @@
         if (todayData.netWeight < weight) { alert('الكمية المتبقية غير كافية!'); return; }
         todayData.orderCounter++;
         const orderTotal = weight * todayData.pricePerKg;
-        const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        const printTimeNow = getFormattedPrintTime();
         todayData.netWeight -= weight;
         todayData.soldWeight += weight;
         todayData.totalCash += orderTotal;
-        lastReceipt = { orderNum: todayData.orderCounter, time: timeNow, weight: weight, pricePerKg: todayData.pricePerKg, total: orderTotal };
+        lastReceipt = {
+            orderNum: todayData.orderCounter,
+            date: todayKey,
+            time: printTimeNow,
+            weight: weight,
+            pricePerKg: todayData.pricePerKg,
+            total: orderTotal
+        };
         todayData.orders.push(lastReceipt);
         saveDatabase();
         updateDisplay();
@@ -305,49 +420,10 @@
     }
 
     function printReceipt(receiptData) {
-        document.getElementById('print-order-num').innerText = `رقم الطلب: ${receiptData.orderNum}#`;
-        document.getElementById('print-date').innerText = `التاريخ: ${formatDisplayDate(todayKey)} - ${receiptData.time}`;
-        document.getElementById('print-weight').innerText = `الوزن المباع: ${receiptData.weight} كجم`;
-        document.getElementById('print-price').innerText = `سعر الكيلو: ${receiptData.pricePerKg}`;
-        document.getElementById('print-total').innerText = `الإجمالي المطلوب: ${receiptData.total.toFixed(2)}`;
-        window.print();
-    }
-
-    function reprintLast() {
-        if (!lastReceipt && todayData.orders.length > 0) lastReceipt = todayData.orders[todayData.orders.length - 1];
-        if (!lastReceipt) { alert('لا توجد فاتورة سابقة لطباعتها اليوم.'); return; }
-        printReceipt(lastReceipt);
-    }
-
-    function loadArchiveByDate() {
-        const selectedDate = document.getElementById('historyDatePicker').value;
-        const displayArea = document.getElementById('archiveDisplayArea');
-        const dayRecord = salesDatabase[selectedDate];
-        if (!dayRecord || dayRecord.orders.length === 0) {
-            displayArea.innerHTML = `<div class="day-summary-card">لا توجد مبيعات مسجلة بتاريخ ${formatDisplayDate(selectedDate)}.</div>`;
-            return;
-        }
-        let tableRows = dayRecord.orders.map(o => `<tr><td>#${o.orderNum}</td><td>${o.time}</td><td>${o.weight} كجم</td><td>${o.total.toFixed(2)}</td></tr>`).join('');
-        displayArea.innerHTML = `<div class="day-summary-card"><strong>ملخص يوم ${formatDisplayDate(selectedDate)}:</strong><br>إجمالي الوزن: <strong>${dayRecord.soldWeight.toFixed(2)} كجم</strong> | المتبقي: <strong>${dayRecord.netWeight.toFixed(2)} كجم</strong><br>إجمالي الصندوق: <strong style="color:#2e7d32;">${dayRecord.totalCash.toFixed(2)}</strong></div><table class="history-table"><thead><tr><th>طلب</th><th>الوقت</th><th>الوزن</th><th>المبلغ</th></tr></thead><tbody>${tableRows}</tbody></table>`;
-    }
-
-    function resetSelectedDayData() {
-        if (!isAdmin) return;
-        const selectedDate = document.getElementById('historyDatePicker').value;
-        if (confirm(`هل أنت متأكد من تصفير بيانات تاريخ ${formatDisplayDate(selectedDate)}؟`)) {
-            salesDatabase[selectedDate] = { netWeight: 0, soldWeight: 0, totalCash: 0, pricePerKg: 0, orderCounter: 0, orders: [] };
-            localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
-            if (selectedDate === todayKey) {
-                todayData = salesDatabase[todayKey];
-                document.getElementById('initialWeight').value = '';
-                document.getElementById('pricePerKg').value = '';
-                lastReceipt = null;
-                updateDisplay();
-            }
-            loadArchiveByDate();
-        }
-    }
-</script>
-
-</body>
-</html>
+        const receiptDate = receiptData.date ? formatDisplayDate(receiptData.date) : formatDisplayDate(todayKey);
+        document.getElementById('print-order-num').innerText = `رقم الطلب: #${receiptData.orderNum}`;
+        document.getElementById('print-date').innerText = receiptDate;
+        document.getElementById('print-time').innerText = receiptData.time;
+        document.getElementById('print-weight').innerText = `${receiptData.weight} كجم`;
+        document.getElementById('print-price').innerText = receiptData.pricePerKg.toFixed(2);
+        document.getElementById('p
