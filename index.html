@@ -5,320 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نظام إدارة وطباعة فواتير حلويات بابا سامي</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            background: #fff;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 540px;
-            width: 100%;
-        }
-        .header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-        }
-        h1 {
-            color: #d35400;
-            margin: 0;
-            font-size: 22px;
-        }
-        .date-badge {
-            background: #fdf2e9;
-            color: #d35400;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            border: 1px solid #f5cba7;
-        }
-        .mode-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #eef2f3;
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .mode-text {
-            font-weight: bold;
-            font-size: 14px;
-            color: #2c3e50;
-        }
-        .btn-admin-toggle {
-            background-color: #34495e;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-        }
-        .btn-admin-toggle.logout {
-            background-color: #c0392b;
-        }
-        .admin-panel {
-            display: none;
-            background: #f8f9fa;
-            border: 1px solid #dce1e5;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .admin-panel.active {
-            display: block;
-        }
-        .admin-panel h3 {
-            margin: 0 0 12px 0;
-            font-size: 16px;
-            color: #2c3e50;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 6px;
-        }
-        .security-box {
-            background: #fff;
-            border: 1px solid #e1e8ed;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .stat-box {
-            background: #f8f9fa;
-            border: 1px solid #e9ecef;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .stat-box.full {
-            grid-column: span 2;
-            background: #e8f5e9;
-            border-color: #c8e6c9;
-        }
-        .stat-label {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-        .stat-value {
-            font-size: 20px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .stat-box.full .stat-value {
-            color: #2e7d32;
-            font-size: 24px;
-        }
-        .input-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        input {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .section-title {
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #444;
-        }
-        .quick-buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-        button {
-            padding: 12px 6px;
-            border: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-weight {
-            background-color: #e67e22;
-            color: white;
-        }
-        .btn-weight:hover {
-            background-color: #d35400;
-        }
-        .btn-custom {
-            background-color: #2980b9;
-            color: white;
-            padding: 10px 18px;
-            font-size: 15px;
-        }
-        .btn-save {
-            background-color: #27ae60;
-            color: white;
-            width: 100%;
-            padding: 10px;
-            font-size: 14px;
-        }
-        .btn-save:hover {
-            background-color: #219653;
-        }
-        .btn-action {
-            width: 100%;
-            margin-top: 10px;
-            padding: 12px;
-            font-size: 15px;
-        }
-        .btn-reprint {
-            background-color: #27ae60;
-            color: white;
-        }
-        .btn-reset {
-            background-color: #c0392b;
-            color: white;
-        }
-        .history-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 13px;
-            background: #fff;
-        }
-        .history-table th, .history-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: center;
-        }
-        .history-table th {
-            background: #f1f2f6;
-            color: #333;
-        }
-        .day-summary-card {
-            background: #fff;
-            border: 1px solid #dce1e5;
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 10px;
-            font-size: 13px;
-        }
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 15px;
-        }
-        .modal-overlay.active {
-            display: flex;
-        }
-        .modal-box {
-            background: #fff;
-            padding: 20px;
-            border-radius: 12px;
-            max-width: 380px;
-            width: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-        }
-        .modal-box h3 {
-            margin: 0 0 15px 0;
-            color: #2c3e50;
-            font-size: 18px;
-            text-align: center;
-        }
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .btn-cancel {
-            background-color: #95a5a6;
-            color: white;
-            flex: 1;
-            padding: 10px;
-        }
-        .btn-confirm {
-            background-color: #2980b9;
-            color: white;
-            flex: 1;
-            padding: 10px;
-        }
-        .error-msg {
-            color: #c0392b;
-            font-size: 13px;
-            margin-top: 8px;
-            text-align: center;
-            display: none;
-        }
-        #receipt-print {
-            display: none;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 15px; display: flex; justify-content: center; }
+        .container { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 540px; width: 100%; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 12px; margin-bottom: 15px; }
+        h1 { color: #d35400; margin: 0; font-size: 22px; }
+        .date-badge { background: #fdf2e9; color: #d35400; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 13px; border: 1px solid #f5cba7; }
+        .mode-bar { display: flex; justify-content: space-between; align-items: center; background: #eef2f3; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; }
+        .mode-text { font-weight: bold; font-size: 14px; color: #2c3e50; }
+        .btn-admin-toggle { background-color: #34495e; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; }
+        .btn-admin-toggle.logout { background-color: #c0392b; }
+        .admin-panel { display: none; background: #f8f9fa; border: 1px solid #dce1e5; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .admin-panel.active { display: block; }
+        .admin-panel h3 { margin: 0 0 12px 0; font-size: 16px; color: #2c3e50; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+        .security-box { background: #fff; border: 1px solid #e1e8ed; padding: 12px; border-radius: 8px; margin-top: 15px; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .stat-box { background: #f8f9fa; border: 1px solid #e9ecef; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-box.full { grid-column: span 2; background: #e8f5e9; border-color: #c8e6c9; }
+        .stat-label { font-size: 13px; color: #666; margin-bottom: 4px; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #2c3e50; }
+        .stat-box.full .stat-value { color: #2e7d32; font-size: 24px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 12px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
+        .section-title { font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #444; }
+        .quick-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px; }
+        button { padding: 12px 6px; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .btn-weight { background-color: #e67e22; color: white; }
+        .btn-weight:hover { background-color: #d35400; }
+        .btn-custom { background-color: #2980b9; color: white; padding: 10px 18px; font-size: 15px; }
+        .btn-save { background-color: #27ae60; color: white; width: 100%; padding: 10px; font-size: 14px; }
+        .btn-save:hover { background-color: #219653; }
+        .btn-action { width: 100%; margin-top: 10px; padding: 12px; font-size: 15px; }
+        .btn-reprint { background-color: #27ae60; color: white; }
+        .btn-reset { background-color: #c0392b; color: white; }
+        .history-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; background: #fff; }
+        .history-table th, .history-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .history-table th { background: #f1f2f6; color: #333; }
+        .day-summary-card { background: #fff; border: 1px solid #dce1e5; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 13px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: #fff; padding: 20px; border-radius: 12px; max-width: 380px; width: 100%; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .modal-box h3 { margin: 0 0 15px 0; color: #2c3e50; font-size: 18px; text-align: center; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-cancel { background-color: #95a5a6; color: white; flex: 1; padding: 10px; }
+        .btn-confirm { background-color: #2980b9; color: white; flex: 1; padding: 10px; }
+        .error-msg { color: #c0392b; font-size: 13px; margin-top: 8px; text-align: center; display: none; }
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            #receipt-print, #receipt-print * {
-                visibility: visible;
-            }
-            #receipt-print {
-                display: block;
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                text-align: center;
-                font-family: 'Courier New', Courier, monospace;
-                padding: 10px;
-            }
-            .receipt-header {
-                font-size: 20px;
-                font-weight: bold;
-                margin-bottom: 5px;
-            }
-            .receipt-order {
-                font-size: 24px;
-                font-weight: bold;
-                border-top: 1px dashed #000;
-                border-bottom: 1px dashed #000;
-                padding: 8px 0;
-                margin: 10px 0;
-            }
-            .receipt-details {
-                font-size: 16px;
-                margin: 6px 0;
-            }
-            .receipt-total {
-                font-size: 20px;
-                font-weight: bold;
-                margin-top: 12px;
-                border-top: 1px dashed #000;
-                padding-top: 8px;
-            }
+            body * { visibility: hidden; }
+            #receipt-print, #receipt-print * { visibility: visible; }
+            #receipt-print { display: block !important; position: absolute; left: 0; top: 0; width: 100%; text-align: center; font-family: 'Courier New', Courier, monospace; padding: 10px; }
+            .receipt-header { font-size: 20px; font-weight: bold; margin-bottom: 5px; }
+            .receipt-order { font-size: 24px; font-weight: bold; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 8px 0; margin: 10px 0; }
+            .receipt-details { font-size: 16px; margin: 6px 0; }
+            .receipt-total { font-size: 20px; font-weight: bold; margin-top: 12px; border-top: 1px dashed #000; padding-top: 8px; }
         }
     </style>
 </head>
@@ -332,7 +70,7 @@
 
     <div class="mode-bar">
         <span class="mode-text" id="modeIndicator">وضع الكاشير (البيع والطباعة)</span>
-        <button class="btn-admin-toggle" id="adminToggleBtn" onclick="toggleAdminAuth()">دخول الأدمن</button>
+        <button type="button" class="btn-admin-toggle" id="adminToggleBtn" onclick="toggleAdminAuth()">دخول الأدمن</button>
     </div>
 
     <div class="admin-panel" id="adminPanel">
@@ -345,12 +83,12 @@
 
         <div class="security-box">
             <h4>🔐 إدارة كلمة المرور</h4>
-            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">يمكنك تغيير كلمة المرور الثانوية أدناه. (كلمة المرور الدائمة sideeg127 تعمل دائماً).</p>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">يمكنك تغيير كلمة المرور القابلة للتعديل أدناه. كلمة المرور الدائمة (sideeg127) تعمل دائماً.</p>
             <div class="input-group">
                 <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
                 <input type="password" id="confirmAdminPass" placeholder="تأكيد كلمة المرور">
             </div>
-            <button class="btn-save" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
+            <button type="button" class="btn-save" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
         </div>
 
         <div class="section-title" style="margin-top: 18px;">📅 تقويم مراجعة المبيعات حسب التاريخ:</div>
@@ -359,7 +97,7 @@
         </div>
         <div id="archiveDisplayArea"></div>
 
-        <button class="btn-action btn-reset" onclick="resetSelectedDayData()">تصفير حسابات اليوم المحدد</button>
+        <button type="button" class="btn-action btn-reset" onclick="resetSelectedDayData()">تصفير حسابات اليوم المحدد</button>
     </div>
 
     <div class="stats-grid">
@@ -379,39 +117,39 @@
 
     <div class="section-title">اختصارات البيع السريع وطباعة الفاتورة:</div>
     <div class="quick-buttons">
-        <button class="btn-weight" onclick="processSale(0.25)">ربع (0.25)</button>
-        <button class="btn-weight" onclick="processSale(0.5)">نصف (0.5)</button>
-        <button class="btn-weight" onclick="processSale(0.75)">ثلاثة أرباع (0.75)</button>
-        <button class="btn-weight" onclick="processSale(1)">1 كيلو</button>
-        <button class="btn-weight" onclick="processSale(1.25)">كيلو وربع (1.25)</button>
-        <button class="btn-weight" onclick="processSale(1.5)">كيلو ونصف (1.5)</button>
-        <button class="btn-weight" onclick="processSale(1.75)">كيلو و3/4 (1.75)</button>
-        <button class="btn-weight" onclick="processSale(2)">2 كيلو</button>
+        <button type="button" class="btn-weight" onclick="processSale(0.25)">ربع (0.25)</button>
+        <button type="button" class="btn-weight" onclick="processSale(0.5)">نصف (0.5)</button>
+        <button type="button" class="btn-weight" onclick="processSale(0.75)">ثلاثة أرباع (0.75)</button>
+        <button type="button" class="btn-weight" onclick="processSale(1)">1 كيلو</button>
+        <button type="button" class="btn-weight" onclick="processSale(1.25)">كيلو وربع (1.25)</button>
+        <button type="button" class="btn-weight" onclick="processSale(1.5)">كيلو ونصف (1.5)</button>
+        <button type="button" class="btn-weight" onclick="processSale(1.75)">كيلو و3/4 (1.75)</button>
+        <button type="button" class="btn-weight" onclick="processSale(2)">2 كيلو</button>
     </div>
 
     <div class="section-title">أو أدخل وزن مخصص (كجم):</div>
     <div class="input-group">
         <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
-        <button class="btn-custom" onclick="processCustomSale()">بيع</button>
+        <button type="button" class="btn-custom" onclick="processCustomSale()">بيع</button>
     </div>
 
-    <button class="btn-action btn-reprint" onclick="reprintLast()">طباعة آخر فاتورة</button>
+    <button type="button" class="btn-action btn-reprint" onclick="reprintLast()">طباعة آخر فاتورة</button>
 </div>
 
 <div class="modal-overlay" id="authModal">
     <div class="modal-box">
         <h3>دخول لوحة تحكم الأدمن</h3>
-        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 10px;">أدخل كلمة المرور الثانوية أو الدائمة.</p>
-        <input type="password" id="loginPassInput" placeholder="أدخل كلمة المرور">
+        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 10px;">أدخل كلمة المرور (الافتراضية 1234 أو الدائمة).</p>
+        <input type="password" id="loginPassInput" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') verifyLogin()">
         <div class="error-msg" id="loginErrorMsg">كلمة المرور غير صحيحة!</div>
         <div class="modal-actions">
-            <button class="btn-cancel" onclick="closeAuthModal()">إلغاء</button>
-            <button class="btn-confirm" onclick="verifyLogin()">دخول</button>
+            <button type="button" class="btn-cancel" onclick="closeAuthModal()">إلغاء</button>
+            <button type="button" class="btn-confirm" onclick="verifyLogin()">دخول</button>
         </div>
     </div>
 </div>
 
-<div id="receipt-print">
+<div id="receipt-print" style="display: none;">
     <div class="receipt-header">حلويات بابا سامي</div>
     <div class="receipt-order" id="print-order-num">رقم الطلب: 1#</div>
     <div class="receipt-details" id="print-date">التاريخ: --/--/----</div>
@@ -424,7 +162,6 @@
 <script>
     const MASTER_PASS = "sideeg127";
     const DEFAULT_PASS = "1234";
-
     let isAdmin = false;
 
     function getTodayKey() {
@@ -444,43 +181,41 @@
         return localStorage.getItem('babaSamiSecondaryPass') || DEFAULT_PASS;
     }
 
-    let salesDatabase = JSON.parse(localStorage.getItem('babaSamiDB')) || {};
+    let salesDatabase = {};
+    try {
+        salesDatabase = JSON.parse(localStorage.getItem('babaSamiDB')) || {};
+    } catch (e) {
+        salesDatabase = {};
+    }
+
     const todayKey = getTodayKey();
 
     if (!salesDatabase[todayKey]) {
-        salesDatabase[todayKey] = {
-            netWeight: 0,
-            soldWeight: 0,
-            totalCash: 0,
-            pricePerKg: 0,
-            orderCounter: 0,
-            orders: []
-        };
+        salesDatabase[todayKey] = { netWeight: 0, soldWeight: 0, totalCash: 0, pricePerKg: 0, orderCounter: 0, orders: [] };
     }
 
     let todayData = salesDatabase[todayKey];
     let lastReceipt = null;
 
-    window.onload = function() {
+    function initApp() {
         document.getElementById('currentDateBadge').innerText = `تاريخ اليوم: ${formatDisplayDate(todayKey)}`;
         document.getElementById('historyDatePicker').value = todayKey;
-
-        if (todayData.netWeight > 0 || todayData.soldWeight > 0) {
-            document.getElementById('initialWeight').value = todayData.netWeight;
-        }
-        if (todayData.pricePerKg > 0) {
-            document.getElementById('pricePerKg').value = todayData.pricePerKg;
-        }
-
+        if (todayData.netWeight > 0 || todayData.soldWeight > 0) document.getElementById('initialWeight').value = todayData.netWeight;
+        if (todayData.pricePerKg > 0) document.getElementById('pricePerKg').value = todayData.pricePerKg;
         updateDisplay();
         loadArchiveByDate();
-    };
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
 
     function toggleAdminAuth() {
         if (!isAdmin) {
-            document.getElementById('loginPassInput').value = '';
+            const modal = document.getElementById('authModal');
+            const input = document.getElementById('loginPassInput');
+            input.value = '';
             document.getElementById('loginErrorMsg').style.display = 'none';
-            document.getElementById('authModal').classList.add('active');
+            modal.classList.add('active');
+            setTimeout(() => input.focus(), 100);
         } else {
             isAdmin = false;
             document.getElementById('adminPanel').classList.remove('active');
@@ -497,41 +232,30 @@
     function verifyLogin() {
         const enteredPass = document.getElementById('loginPassInput').value.trim();
         const secondaryPass = getSecondaryPassword();
-
         if (enteredPass === secondaryPass || enteredPass === MASTER_PASS) {
-            activateAdminMode();
+            isAdmin = true;
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('modeIndicator').innerText = 'وضع الأدمن (صلاحيات كاملة)';
+            document.getElementById('adminToggleBtn').innerText = 'خروج الأدمن';
+            document.getElementById('adminToggleBtn').classList.add('logout');
+            loadArchiveByDate();
             closeAuthModal();
         } else {
             document.getElementById('loginErrorMsg').style.display = 'block';
         }
     }
 
-    function activateAdminMode() {
-        isAdmin = true;
-        document.getElementById('adminPanel').classList.add('active');
-        document.getElementById('modeIndicator').innerText = 'وضع الأدمن (صلاحيات كاملة)';
-        document.getElementById('adminToggleBtn').innerText = 'خروج الأدمن';
-        document.getElementById('adminToggleBtn').classList.add('logout');
-        loadArchiveByDate();
-    }
-
     function changeAdminPassword() {
         const newPass = document.getElementById('newAdminPass').value.trim();
         const confirmPass = document.getElementById('confirmAdminPass').value.trim();
-
-        if (!newPass) {
-            alert('يرجى إدخال كلمة المرور الجديدة.');
+        if (!newPass || newPass !== confirmPass) {
+            alert('يرجى التأكد من مطابقة كلمة المرور الجديدة.');
             return;
         }
-        if (newPass !== confirmPass) {
-            alert('كلمتا المرور غير متطابقتين!');
-            return;
-        }
-
         localStorage.setItem('babaSamiSecondaryPass', newPass);
         document.getElementById('newAdminPass').value = '';
         document.getElementById('confirmAdminPass').value = '';
-        alert('تم تحديث كلمة المرور الثانوية بنجاح!');
+        alert('تم تحديث كلمة المرور بنجاح!');
     }
 
     function saveDatabase() {
@@ -543,13 +267,8 @@
         if (!isAdmin) return;
         const initW = parseFloat(document.getElementById('initialWeight').value);
         const price = parseFloat(document.getElementById('pricePerKg').value);
-
-        if (!isNaN(initW)) {
-            todayData.netWeight = initW;
-        }
-        if (!isNaN(price)) {
-            todayData.pricePerKg = price;
-        }
+        if (!isNaN(initW)) todayData.netWeight = initW;
+        if (!isNaN(price)) todayData.pricePerKg = price;
         saveDatabase();
         updateDisplay();
         loadArchiveByDate();
@@ -562,34 +281,16 @@
     }
 
     function processSale(weight) {
-        if (todayData.pricePerKg <= 0) {
-            alert('يرجى من الأدمن إدخال سعر الكيلو أولاً.');
-            return;
-        }
-        if (todayData.netWeight < weight) {
-            alert('الكمية المتبقية في الوزن الصافي غير كافية!');
-            return;
-        }
-
+        if (todayData.pricePerKg <= 0) { alert('يرجى من الأدمن إدخال سعر الكيلو أولاً.'); return; }
+        if (todayData.netWeight < weight) { alert('الكمية المتبقية غير كافية!'); return; }
         todayData.orderCounter++;
         const orderTotal = weight * todayData.pricePerKg;
         const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-
         todayData.netWeight -= weight;
         todayData.soldWeight += weight;
         todayData.totalCash += orderTotal;
-
-        const orderRecord = {
-            orderNum: todayData.orderCounter,
-            time: timeNow,
-            weight: weight,
-            pricePerKg: todayData.pricePerKg,
-            total: orderTotal
-        };
-
-        todayData.orders.push(orderRecord);
-        lastReceipt = orderRecord;
-
+        lastReceipt = { orderNum: todayData.orderCounter, time: timeNow, weight: weight, pricePerKg: todayData.pricePerKg, total: orderTotal };
+        todayData.orders.push(lastReceipt);
         saveDatabase();
         updateDisplay();
         if (isAdmin) loadArchiveByDate();
@@ -598,13 +299,55 @@
 
     function processCustomSale() {
         const customW = parseFloat(document.getElementById('customWeight').value);
-        if (isNaN(customW) || customW <= 0) {
-            alert('الرجاء إدخال وزن صحيح.');
-            return;
-        }
+        if (isNaN(customW) || customW <= 0) { alert('الرجاء إدخال وزن صحيح.'); return; }
         processSale(customW);
         document.getElementById('customWeight').value = '';
     }
 
     function printReceipt(receiptData) {
-        document.g
+        document.getElementById('print-order-num').innerText = `رقم الطلب: ${receiptData.orderNum}#`;
+        document.getElementById('print-date').innerText = `التاريخ: ${formatDisplayDate(todayKey)} - ${receiptData.time}`;
+        document.getElementById('print-weight').innerText = `الوزن المباع: ${receiptData.weight} كجم`;
+        document.getElementById('print-price').innerText = `سعر الكيلو: ${receiptData.pricePerKg}`;
+        document.getElementById('print-total').innerText = `الإجمالي المطلوب: ${receiptData.total.toFixed(2)}`;
+        window.print();
+    }
+
+    function reprintLast() {
+        if (!lastReceipt && todayData.orders.length > 0) lastReceipt = todayData.orders[todayData.orders.length - 1];
+        if (!lastReceipt) { alert('لا توجد فاتورة سابقة لطباعتها اليوم.'); return; }
+        printReceipt(lastReceipt);
+    }
+
+    function loadArchiveByDate() {
+        const selectedDate = document.getElementById('historyDatePicker').value;
+        const displayArea = document.getElementById('archiveDisplayArea');
+        const dayRecord = salesDatabase[selectedDate];
+        if (!dayRecord || dayRecord.orders.length === 0) {
+            displayArea.innerHTML = `<div class="day-summary-card">لا توجد مبيعات مسجلة بتاريخ ${formatDisplayDate(selectedDate)}.</div>`;
+            return;
+        }
+        let tableRows = dayRecord.orders.map(o => `<tr><td>#${o.orderNum}</td><td>${o.time}</td><td>${o.weight} كجم</td><td>${o.total.toFixed(2)}</td></tr>`).join('');
+        displayArea.innerHTML = `<div class="day-summary-card"><strong>ملخص يوم ${formatDisplayDate(selectedDate)}:</strong><br>إجمالي الوزن: <strong>${dayRecord.soldWeight.toFixed(2)} كجم</strong> | المتبقي: <strong>${dayRecord.netWeight.toFixed(2)} كجم</strong><br>إجمالي الصندوق: <strong style="color:#2e7d32;">${dayRecord.totalCash.toFixed(2)}</strong></div><table class="history-table"><thead><tr><th>طلب</th><th>الوقت</th><th>الوزن</th><th>المبلغ</th></tr></thead><tbody>${tableRows}</tbody></table>`;
+    }
+
+    function resetSelectedDayData() {
+        if (!isAdmin) return;
+        const selectedDate = document.getElementById('historyDatePicker').value;
+        if (confirm(`هل أنت متأكد من تصفير بيانات تاريخ ${formatDisplayDate(selectedDate)}؟`)) {
+            salesDatabase[selectedDate] = { netWeight: 0, soldWeight: 0, totalCash: 0, pricePerKg: 0, orderCounter: 0, orders: [] };
+            localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
+            if (selectedDate === todayKey) {
+                todayData = salesDatabase[todayKey];
+                document.getElementById('initialWeight').value = '';
+                document.getElementById('pricePerKg').value = '';
+                lastReceipt = null;
+                updateDisplay();
+            }
+            loadArchiveByDate();
+        }
+    }
+</script>
+
+</body>
+</html>
