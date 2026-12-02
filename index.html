@@ -96,11 +96,6 @@
             border-radius: 8px;
             margin-top: 15px;
         }
-        .security-box h4 {
-            margin: 0 0 10px 0;
-            font-size: 14px;
-            color: #34495e;
-        }
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -138,13 +133,7 @@
             gap: 10px;
             margin-bottom: 12px;
         }
-        .input-group-col {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        input, select {
+        input {
             flex: 1;
             padding: 10px;
             border: 1px solid #ccc;
@@ -235,8 +224,6 @@
             margin-top: 10px;
             font-size: 13px;
         }
-
-        /* نافذة تسجيل الدخول والاستعادة */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -281,15 +268,6 @@
             flex: 1;
             padding: 10px;
         }
-        .forgot-link {
-            display: block;
-            text-align: center;
-            margin-top: 12px;
-            color: #d35400;
-            font-size: 13px;
-            cursor: pointer;
-            text-decoration: underline;
-        }
         .error-msg {
             color: #c0392b;
             font-size: 13px;
@@ -297,8 +275,6 @@
             text-align: center;
             display: none;
         }
-
-        /* تصميم الفاتورة للطباعة الحرارية */
         #receipt-print {
             display: none;
         }
@@ -354,13 +330,11 @@
         <div class="date-badge" id="currentDateBadge">تاريخ اليوم: --/--/----</div>
     </div>
 
-    <!-- شريط تسجيل دخول الأدمن -->
     <div class="mode-bar">
         <span class="mode-text" id="modeIndicator">وضع الكاشير (البيع والطباعة)</span>
         <button class="btn-admin-toggle" id="adminToggleBtn" onclick="toggleAdminAuth()">دخول الأدمن</button>
     </div>
 
-    <!-- لوحة تحكم الأدمن (مخفية افتراضياً) -->
     <div class="admin-panel" id="adminPanel">
         <h3>⚙️ إعدادات الأدمن والتقويم</h3>
         <div class="section-title">إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو لليوم:</div>
@@ -369,26 +343,14 @@
             <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
         </div>
 
-        <!-- إدارة كلمة المرور وأسئلة الأمان -->
         <div class="security-box">
-            <h4>🔐 الأمان وتغيير كلمة مرور الأدمن</h4>
+            <h4>🔐 إدارة كلمة المرور</h4>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">يمكنك تغيير كلمة المرور الثانوية أدناه. (كلمة المرور الدائمة sideeg127 تعمل دائماً).</p>
             <div class="input-group">
                 <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
                 <input type="password" id="confirmAdminPass" placeholder="تأكيد كلمة المرور">
             </div>
             <button class="btn-save" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
-
-            <h4 style="margin-top: 15px;">❓ إعداد سؤال الأمان (لاستعادة كلمة المرور)</h4>
-            <div class="input-group-col">
-                <select id="securityQuestionSelect">
-                    <option value="ما هو اسم أول مدرسة درست بها؟">ما هو اسم أول مدرسة درست بها؟</option>
-                    <option value="ما هو اسم مدينتك المفضلة؟">ما هو اسم مدينتك المفضلة؟</option>
-                    <option value="ما هو اسم حيوانك الأليف المفضل؟">ما هو اسم حيوانك الأليف المفضل؟</option>
-                    <option value="ما هو اسم صديق طفولتك المفضل؟">ما هو اسم صديق طفولتك المفضل؟</option>
-                </select>
-                <input type="text" id="securityAnswerInput" placeholder="اكتب إجابة سؤال الأمان هنا">
-            </div>
-            <button class="btn-save" onclick="saveSecurityQuestion()">حفظ سؤال الأمان</button>
         </div>
 
         <div class="section-title" style="margin-top: 18px;">📅 تقويم مراجعة المبيعات حسب التاريخ:</div>
@@ -400,7 +362,6 @@
         <button class="btn-action btn-reset" onclick="resetSelectedDayData()">تصفير حسابات اليوم المحدد</button>
     </div>
 
-    <!-- الإحصائيات الفورية -->
     <div class="stats-grid">
         <div class="stat-box">
             <div class="stat-label">الوزن الصافي المتبقي</div>
@@ -416,7 +377,6 @@
         </div>
     </div>
 
-    <!-- أزرار الاختصارات السريعة -->
     <div class="section-title">اختصارات البيع السريع وطباعة الفاتورة:</div>
     <div class="quick-buttons">
         <button class="btn-weight" onclick="processSale(0.25)">ربع (0.25)</button>
@@ -429,44 +389,28 @@
         <button class="btn-weight" onclick="processSale(2)">2 كيلو</button>
     </div>
 
-    <!-- إدخال وزن مخصص -->
     <div class="section-title">أو أدخل وزن مخصص (كجم):</div>
     <div class="input-group">
         <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
         <button class="btn-custom" onclick="processCustomSale()">بيع</button>
     </div>
 
-    <!-- إعادة طباعة الفاتورة -->
     <button class="btn-action btn-reprint" onclick="reprintLast()">طباعة آخر فاتورة</button>
 </div>
 
-<!-- نافذة تسجيل دخول الأدمن واستعادة كلمة المرور -->
 <div class="modal-overlay" id="authModal">
-    <div class="modal-box" id="loginView">
+    <div class="modal-box">
         <h3>دخول لوحة تحكم الأدمن</h3>
+        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 10px;">أدخل كلمة المرور الثانوية أو الدائمة.</p>
         <input type="password" id="loginPassInput" placeholder="أدخل كلمة المرور">
         <div class="error-msg" id="loginErrorMsg">كلمة المرور غير صحيحة!</div>
         <div class="modal-actions">
             <button class="btn-cancel" onclick="closeAuthModal()">إلغاء</button>
             <button class="btn-confirm" onclick="verifyLogin()">دخول</button>
         </div>
-        <span class="forgot-link" onclick="switchToRecoveryView()">نسيت كلمة المرور؟</span>
-    </div>
-
-    <div class="modal-box" id="recoveryView" style="display: none;">
-        <h3>استعادة كلمة المرور</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 10px;" id="recoveryQuestionText">السؤال:</p>
-        <input type="text" id="recoveryAnswerInput" placeholder="أدخل إجابة سؤال الأمان">
-        <input type="password" id="resetNewPassInput" placeholder="كلمة المرور الجديدة" style="margin-top: 10px;">
-        <div class="error-msg" id="recoveryErrorMsg">إجابة الأمان غير صحيحة أو لم يتم إعداد سؤال أمان!</div>
-        <div class="modal-actions">
-            <button class="btn-cancel" onclick="switchToLoginView()">رجوع</button>
-            <button class="btn-confirm" onclick="verifyRecovery()">تعيين ودخول</button>
-        </div>
     </div>
 </div>
 
-<!-- قالب الفاتورة المخفي للطباعة -->
 <div id="receipt-print">
     <div class="receipt-header">حلويات بابا سامي</div>
     <div class="receipt-order" id="print-order-num">رقم الطلب: 1#</div>
@@ -478,14 +422,11 @@
 </div>
 
 <script>
-    // كلمة المرور الدائمة الثابتة (Master Password)
     const MASTER_PASS = "sideeg127";
-    // كلمة المرور الافتراضية عند التشغيل لأول مرة
     const DEFAULT_PASS = "1234";
 
     let isAdmin = false;
 
-    // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD
     function getTodayKey() {
         const now = new Date();
         const year = now.getFullYear();
@@ -494,31 +435,18 @@
         return `${year}-${month}-${day}`;
     }
 
-    // تنسيق التاريخ للعرض بالعربية
     function formatDisplayDate(dateStr) {
         const parts = dateStr.split('-');
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
-    // جلب إعدادات الأمان المحفوظة
-    function getSecurityConfig() {
-        return JSON.parse(localStorage.getItem('babaSamiSecurity')) || {
-            password: DEFAULT_PASS,
-            question: "",
-            answer: ""
-        };
+    function getSecondaryPassword() {
+        return localStorage.getItem('babaSamiSecondaryPass') || DEFAULT_PASS;
     }
 
-    // حفظ إعدادات الأمان
-    function saveSecurityConfig(config) {
-        localStorage.setItem('babaSamiSecurity', JSON.stringify(config));
-    }
-
-    // جلب قاعدة بيانات جميع الأيام من الذاكرة المحلية
     let salesDatabase = JSON.parse(localStorage.getItem('babaSamiDB')) || {};
     const todayKey = getTodayKey();
 
-    // تهيئة سجل اليوم إذا لم يكن موجوداً
     if (!salesDatabase[todayKey]) {
         salesDatabase[todayKey] = {
             netWeight: 0,
@@ -533,7 +461,6 @@
     let todayData = salesDatabase[todayKey];
     let lastReceipt = null;
 
-    // تهيئة الواجهة عند الفتح
     window.onload = function() {
         document.getElementById('currentDateBadge').innerText = `تاريخ اليوم: ${formatDisplayDate(todayKey)}`;
         document.getElementById('historyDatePicker').value = todayKey;
@@ -545,22 +472,14 @@
             document.getElementById('pricePerKg').value = todayData.pricePerKg;
         }
 
-        // تحميل سؤال الأمان المحفوظ إن وجد
-        const sec = getSecurityConfig();
-        if (sec.question) {
-            document.getElementById('securityQuestionSelect').value = sec.question;
-        }
-
         updateDisplay();
         loadArchiveByDate();
     };
 
-    // فتح/إغلاق وضع الأدمن
     function toggleAdminAuth() {
         if (!isAdmin) {
             document.getElementById('loginPassInput').value = '';
             document.getElementById('loginErrorMsg').style.display = 'none';
-            switchToLoginView();
             document.getElementById('authModal').classList.add('active');
         } else {
             isAdmin = false;
@@ -575,17 +494,117 @@
         document.getElementById('authModal').classList.remove('active');
     }
 
-    function switchToLoginView() {
-        document.getElementById('loginView').style.display = 'block';
-        document.getElementById('recoveryView').style.display = 'none';
+    function verifyLogin() {
+        const enteredPass = document.getElementById('loginPassInput').value.trim();
+        const secondaryPass = getSecondaryPassword();
+
+        if (enteredPass === secondaryPass || enteredPass === MASTER_PASS) {
+            activateAdminMode();
+            closeAuthModal();
+        } else {
+            document.getElementById('loginErrorMsg').style.display = 'block';
+        }
     }
 
-    function switchToRecoveryView() {
-        const sec = getSecurityConfig();
-        document.getElementById('recoveryErrorMsg').style.display = 'none';
-        document.getElementById('recoveryAnswerInput').value = '';
-        document.getElementById('resetNewPassInput').value = '';
+    function activateAdminMode() {
+        isAdmin = true;
+        document.getElementById('adminPanel').classList.add('active');
+        document.getElementById('modeIndicator').innerText = 'وضع الأدمن (صلاحيات كاملة)';
+        document.getElementById('adminToggleBtn').innerText = 'خروج الأدمن';
+        document.getElementById('adminToggleBtn').classList.add('logout');
+        loadArchiveByDate();
+    }
 
-        if (!sec.question || !sec.answer) {
-            document.getElementById('recoveryQuestionText').innerText = "لم يتم إعداد سؤال أمان مسبقاً. استخدم كلمة المرور الدائمة للدخول.";
-    
+    function changeAdminPassword() {
+        const newPass = document.getElementById('newAdminPass').value.trim();
+        const confirmPass = document.getElementById('confirmAdminPass').value.trim();
+
+        if (!newPass) {
+            alert('يرجى إدخال كلمة المرور الجديدة.');
+            return;
+        }
+        if (newPass !== confirmPass) {
+            alert('كلمتا المرور غير متطابقتين!');
+            return;
+        }
+
+        localStorage.setItem('babaSamiSecondaryPass', newPass);
+        document.getElementById('newAdminPass').value = '';
+        document.getElementById('confirmAdminPass').value = '';
+        alert('تم تحديث كلمة المرور الثانوية بنجاح!');
+    }
+
+    function saveDatabase() {
+        salesDatabase[todayKey] = todayData;
+        localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
+    }
+
+    function setInitialData() {
+        if (!isAdmin) return;
+        const initW = parseFloat(document.getElementById('initialWeight').value);
+        const price = parseFloat(document.getElementById('pricePerKg').value);
+
+        if (!isNaN(initW)) {
+            todayData.netWeight = initW;
+        }
+        if (!isNaN(price)) {
+            todayData.pricePerKg = price;
+        }
+        saveDatabase();
+        updateDisplay();
+        loadArchiveByDate();
+    }
+
+    function updateDisplay() {
+        document.getElementById('netWeightDisplay').innerText = todayData.netWeight.toFixed(2) + ' كجم';
+        document.getElementById('soldWeightDisplay').innerText = todayData.soldWeight.toFixed(2) + ' كجم';
+        document.getElementById('totalCashDisplay').innerText = todayData.totalCash.toFixed(2);
+    }
+
+    function processSale(weight) {
+        if (todayData.pricePerKg <= 0) {
+            alert('يرجى من الأدمن إدخال سعر الكيلو أولاً.');
+            return;
+        }
+        if (todayData.netWeight < weight) {
+            alert('الكمية المتبقية في الوزن الصافي غير كافية!');
+            return;
+        }
+
+        todayData.orderCounter++;
+        const orderTotal = weight * todayData.pricePerKg;
+        const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+        todayData.netWeight -= weight;
+        todayData.soldWeight += weight;
+        todayData.totalCash += orderTotal;
+
+        const orderRecord = {
+            orderNum: todayData.orderCounter,
+            time: timeNow,
+            weight: weight,
+            pricePerKg: todayData.pricePerKg,
+            total: orderTotal
+        };
+
+        todayData.orders.push(orderRecord);
+        lastReceipt = orderRecord;
+
+        saveDatabase();
+        updateDisplay();
+        if (isAdmin) loadArchiveByDate();
+        printReceipt(lastReceipt);
+    }
+
+    function processCustomSale() {
+        const customW = parseFloat(document.getElementById('customWeight').value);
+        if (isNaN(customW) || customW <= 0) {
+            alert('الرجاء إدخال وزن صحيح.');
+            return;
+        }
+        processSale(customW);
+        document.getElementById('customWeight').value = '';
+    }
+
+    function printReceipt(receiptData) {
+        document.g
