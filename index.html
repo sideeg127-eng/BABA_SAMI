@@ -3,39 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة وطباعة فواتير الحلواني</title>
+    <title>نظام إدارة وطباعة فواتير حلويات بابا سامي</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f6;
             color: #333;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             justify-content: center;
         }
         .container {
             background: #fff;
-            padding: 25px;
+            padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 500px;
+            max-width: 540px;
             width: 100%;
         }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #fdf2e9;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
         h2 {
-            text-align: center;
             color: #d35400;
-            margin-top: 0;
+            margin: 0;
+            font-size: 22px;
+        }
+        .date-badge {
+            background: #fdf2e9;
+            color: #d35400;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            border: 1px solid #f5cba7;
+        }
+        .admin-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .admin-panel {
+            display: none;
+            background: #f8f9fa;
+            border: 1px solid #dce1e5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .admin-panel.active {
+            display: block;
         }
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 12px;
             margin-bottom: 20px;
         }
         .stat-box {
             background: #fdf2e9;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
             text-align: center;
             border: 1px solid #f5cba7;
@@ -46,17 +84,17 @@
             border-color: #a9dfbf;
         }
         .stat-title {
-            font-size: 14px;
+            font-size: 13px;
             color: #666;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .stat-value {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
             color: #2c3e50;
         }
         .input-group {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         label {
             display: block;
@@ -69,39 +107,54 @@
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 6px;
-            font-size: 16px;
+            font-size: 15px;
             box-sizing: border-box;
         }
         .shortcuts {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             margin-bottom: 15px;
         }
+        @media (min-width: 420px) {
+            .shortcuts {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
         button {
-            padding: 12px;
+            padding: 11px 8px;
             border: none;
             border-radius: 6px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: opacity 0.2s, background 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
         }
         .btn-shortcut {
             background-color: #e67e22;
             color: white;
         }
-        .btn-shortcut:hover {
-            background-color: #d35400;
+        .btn-admin {
+            background-color: #3498db;
+            color: white;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            font-size: 13px;
         }
         .btn-print {
             background-color: #27ae60;
             color: white;
             width: 100%;
             margin-top: 10px;
-        }
-        .btn-print:hover {
-            background-color: #219150;
+            font-size: 16px;
         }
         .btn-reset {
             background-color: #c0392b;
@@ -109,7 +162,30 @@
             width: 100%;
             margin-top: 10px;
             font-size: 14px;
-            padding: 8px;
+            padding: 9px;
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        .history-table th, .history-table td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+        .history-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .archive-summary {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            font-size: 14px;
         }
         #receipt {
             display: none;
@@ -128,7 +204,7 @@
                 top: 0;
                 width: 100%;
                 text-align: center;
-                padding: 20px;
+                padding: 10px;
             }
         }
     </style>
@@ -136,16 +212,41 @@
 <body>
 
 <div class="container">
-    <h2>حلويات بابا سامي</h2>
-
-    <div class="input-group">
-        <label>إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو:</label>
-        <div style="display: flex; gap: 10px;">
-            <input type="number" id="initialWeight" placeholder="الوزن الصافي (مثلاً 50)" step="0.01" onchange="setInitialData()">
-            <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
-        </div>
+    <div class="header-bar">
+        <h2>حلويات بابا سامي</h2>
+        <div class="date-badge" id="todayDateBadge"></div>
     </div>
 
+    <!-- شريط تسجيل دخول الأدمن -->
+    <div class="admin-bar">
+        <span id="adminStatusText">وضع الكاشير (البيع والطباعة)</span>
+        <button id="adminToggleBtn" class="btn-admin" onclick="toggleAdminAuth()">دخول الأدمن</button>
+    </div>
+
+    <!-- لوحة تحكم الأدمن (مخفية افتراضياً) -->
+    <div id="adminPanel" class="admin-panel">
+        <h3 style="margin-top: 0; color: #2c3e50; font-size: 16px;">⚙️ إعدادات الأدمن والتقويم</h3>
+        
+        <div class="input-group">
+            <label>إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو لليوم:</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="initialWeight" placeholder="الوزن الصافي (مثلاً 50)" step="0.01" onchange="setInitialData()">
+                <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+
+        <div class="input-group">
+            <label>📅 تقويم مراجعة المبيعات حسب التاريخ:</label>
+            <input type="date" id="historyDatePicker" onchange="loadArchiveByDate()">
+            <div id="archiveDetails" class="archive-summary"></div>
+        </div>
+
+        <button class="btn-reset" onclick="resetSelectedDay()">تصفير حسابات اليوم المحدد</button>
+    </div>
+
+    <!-- إحصائيات اليوم الحالي -->
     <div class="stats-grid">
         <div class="stat-box">
             <div class="stat-title">الوزن الصافي المتبقي</div>
@@ -161,25 +262,32 @@
         </div>
     </div>
 
+    <!-- اختصارات البيع السريع -->
     <label>اختصارات البيع السريع وطباعة الفاتورة:</label>
     <div class="shortcuts">
-        <button class="btn-shortcut" onclick="sellItem(0.25)">ربع كيلو (0.25)</button>
+        <button class="btn-shortcut" onclick="sellItem(0.25)">ربع (0.25)</button>
+        <button class="btn-shortcut" onclick="sellItem(0.5)">نصف (0.5)</button>
+        <button class="btn-shortcut" onclick="sellItem(0.75)">ثلاثة أرباع (0.75)</button>
         <button class="btn-shortcut" onclick="sellItem(1)">1 كيلو</button>
+        <button class="btn-shortcut" onclick="sellItem(1.25)">كيلو وربع (1.25)</button>
+        <button class="btn-shortcut" onclick="sellItem(1.5)">كيلو ونصف (1.5)</button>
+        <button class="btn-shortcut" onclick="sellItem(1.75)">كيلو و3/4 (1.75)</button>
         <button class="btn-shortcut" onclick="sellItem(2)">2 كيلو</button>
     </div>
 
+    <!-- وزن مخصص -->
     <div class="input-group">
         <label>أو أدخل وزن مخصص (كجم):</label>
         <div style="display: flex; gap: 10px;">
             <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
-            <button class="btn-shortcut" style="width: 40%;" onclick="sellCustom()">بيع</button>
+            <button class="btn-shortcut" style="width: 35%;" onclick="sellCustom()">بيع</button>
         </div>
     </div>
 
-    <button class="btn-print" onclick="window.print()">طباعة آخر فاتورة</button>
-    <button class="btn-reset" onclick="resetDay()">تصفير حسابات اليوم</button>
+    <button class="btn-print" onclick="printLastReceipt()">طباعة آخر فاتورة</button>
 </div>
 
+<!-- قالب الفاتورة للطباعة -->
 <div id="receipt">
     <h2>حلويات بابا سامي</h2>
     <h3>رقم الطلب: #<span id="recOrderNum"></span></h3>
@@ -193,50 +301,122 @@
 </div>
 
 <script>
-    let netWeight = parseFloat(localStorage.getItem('netWeight')) || 0;
-    let soldWeight = parseFloat(localStorage.getItem('soldWeight')) || 0;
-    let pricePerKg = parseFloat(localStorage.getItem('pricePerKg')) || 0;
-    let totalCash = parseFloat(localStorage.getItem('totalCash')) || 0;
-    let orderCounter = parseInt(localStorage.getItem('orderCounter')) || 0;
+    // كلمة مرور الأدمن الافتراضية (يمكنك تعديلها هنا)
+    const ADMIN_PASS = "1234";
+    let isAdmin = false;
 
-    document.getElementById('initialWeight').value = netWeight || '';
-    document.getElementById('pricePerKg').value = pricePerKg || '';
-    updateDisplay();
-
-    function setInitialData() {
-        const initW = parseFloat(document.getElementById('initialWeight').value);
-        const price = parseFloat(document.getElementById('pricePerKg').value);
-        
-        if (!isNaN(initW)) {
-            netWeight = initW;
-            localStorage.setItem('netWeight', netWeight);
-        }
-        if (!isNaN(price)) {
-            pricePerKg = price;
-            localStorage.setItem('pricePerKg', pricePerKg);
-        }
-        updateDisplay();
+    // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD حسب التوقيت المحلي
+    function getTodayKey() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
+    const todayKey = getTodayKey();
+    document.getElementById('todayDateBadge').innerText = "تاريخ اليوم: " + todayKey;
+    document.getElementById('historyDatePicker').value = todayKey;
+
+    // تحميل قاعدة بيانات المبيعات التاريخية من LocalStorage
+    let salesDatabase = JSON.parse(localStorage.getItem('babaSamiDB')) || {};
+    let globalPricePerKg = parseFloat(localStorage.getItem('globalPricePerKg')) || 0;
+
+    // التأكد من وجود سجل لليوم الحالي
+    if (!salesDatabase[todayKey]) {
+        salesDatabase[todayKey] = {
+            netWeight: 0,
+            soldWeight: 0,
+            totalCash: 0,
+            orderCounter: 0,
+            orders: []
+        };
+    }
+
+    let todayData = salesDatabase[todayKey];
+
+    // تهيئة الحقول عند الفتح
+    document.getElementById('initialWeight').value = todayData.netWeight || '';
+    document.getElementById('pricePerKg').value = globalPricePerKg || '';
+    updateDisplay();
+    loadArchiveByDate();
+
+    // إدارة دخول وخروج الأدمن
+    function toggleAdminAuth() {
+        if (!isAdmin) {
+            const pass = prompt("أدخل كلمة مرور الأدمن:");
+            if (pass === ADMIN_PASS) {
+                isAdmin = true;
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminStatusText').innerText = "وضع الأدمن (صلاحيات كاملة)";
+                const btn = document.getElementById('adminToggleBtn');
+                btn.innerText = "خروج الأدمن";
+                btn.className = "btn-logout";
+                loadArchiveByDate();
+            } else if (pass !== null) {
+                alert("كلمة المرور غير صحيحة!");
+            }
+        } else {
+            isAdmin = false;
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminStatusText').innerText = "وضع الكاشير (البيع والطباعة)";
+            const btn = document.getElementById('adminToggleBtn');
+            btn.innerText = "دخول الأدمن";
+            btn.className = "btn-admin";
+        }
+    }
+
+    // حفظ الإعدادات الافتتاحية (للأدمن فقط)
+    function setInitialData() {
+        if (!isAdmin) return;
+        const initW = parseFloat(document.getElementById('initialWeight').value);
+        const price = parseFloat(document.getElementById('pricePerKg').value);
+
+        if (!isNaN(initW)) {
+            todayData.netWeight = initW;
+        }
+        if (!isNaN(price)) {
+            globalPricePerKg = price;
+            localStorage.setItem('globalPricePerKg', globalPricePerKg);
+        }
+        saveDatabase();
+        updateDisplay();
+        loadArchiveByDate();
+    }
+
+    // إتمام عملية البيع
     function sellItem(weight) {
-        if (pricePerKg <= 0) {
-            alert('يرجى إدخال سعر الكيلو أولاً!');
+        if (globalPricePerKg <= 0) {
+            alert('يرجى من الأدمن إدخال سعر الكيلو أولاً!');
             return;
         }
-        if (netWeight < weight) {
+        if (todayData.netWeight < weight) {
             alert('الوزن الصافي المتبقي لا يكفي لإتمام هذه العملية!');
             return;
         }
 
-        orderCounter += 1;
-        const saleAmount = weight * pricePerKg;
-        netWeight = parseFloat((netWeight - weight).toFixed(3));
-        soldWeight = parseFloat((soldWeight + weight).toFixed(3));
-        totalCash = parseFloat((totalCash + saleAmount).toFixed(2));
+        todayData.orderCounter += 1;
+        const saleAmount = parseFloat((weight * globalPricePerKg).toFixed(2));
+        todayData.netWeight = parseFloat((todayData.netWeight - weight).toFixed(3));
+        todayData.soldWeight = parseFloat((todayData.soldWeight + weight).toFixed(3));
+        todayData.totalCash = parseFloat((todayData.totalCash + saleAmount).toFixed(2));
 
-        saveData();
+        const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        const orderRecord = {
+            orderNum: todayData.orderCounter,
+            time: timeNow,
+            fullDate: new Date().toLocaleString('ar-EG'),
+            weight: weight,
+            price: globalPricePerKg,
+            total: saleAmount
+        };
+
+        todayData.orders.push(orderRecord);
+        saveDatabase();
         updateDisplay();
-        prepareReceipt(orderCounter, weight, saleAmount);
+        if (isAdmin) loadArchiveByDate();
+
+        prepareReceipt(orderRecord);
         window.print();
     }
 
@@ -250,36 +430,95 @@
         document.getElementById('customWeight').value = '';
     }
 
-    function prepareReceipt(orderNum, weight, total) {
-        document.getElementById('recOrderNum').innerText = orderNum;
-        document.getElementById('recDate').innerText = new Date().toLocaleString('ar-EG');
-        document.getElementById('recWeight').innerText = weight;
-        document.getElementById('recPrice').innerText = pricePerKg;
-        document.getElementById('recTotal').innerText = total.toFixed(2);
+    function prepareReceipt(order) {
+        document.getElementById('recOrderNum').innerText = order.orderNum;
+        document.getElementById('recDate').innerText = order.fullDate;
+        document.getElementById('recWeight').innerText = order.weight;
+        document.getElementById('recPrice').innerText = order.price;
+        document.getElementById('recTotal').innerText = order.total.toFixed(2);
+    }
+
+    function printLastReceipt() {
+        if (todayData.orders.length === 0) {
+            alert('لا توجد فواتير مسجلة اليوم للطباعة.');
+            return;
+        }
+        const lastOrder = todayData.orders[todayData.orders.length - 1];
+        prepareReceipt(lastOrder);
+        window.print();
     }
 
     function updateDisplay() {
-        document.getElementById('netWeightDisplay').innerText = netWeight + ' كجم';
-        document.getElementById('soldWeightDisplay').innerText = soldWeight + ' كجم';
-        document.getElementById('totalCashDisplay').innerText = totalCash.toFixed(2);
+        document.getElementById('netWeightDisplay').innerText = todayData.netWeight + ' كجم';
+        document.getElementById('soldWeightDisplay').innerText = todayData.soldWeight + ' كجم';
+        document.getElementById('totalCashDisplay').innerText = todayData.totalCash.toFixed(2);
     }
 
-    function saveData() {
-        localStorage.setItem('netWeight', netWeight);
-        localStorage.setItem('soldWeight', soldWeight);
-        localStorage.setItem('totalCash', totalCash);
-        localStorage.setItem('orderCounter', orderCounter);
+    function saveDatabase() {
+        salesDatabase[todayKey] = todayData;
+        localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
     }
 
-    function resetDay() {
-        if (confirm('هل أنت متأكد من تصفير جميع حسابات وأوزان اليوم؟')) {
-            netWeight = 0;
-            soldWeight = 0;
-            totalCash = 0;
-            orderCounter = 0;
-            localStorage.clear();
-            document.getElementById('initialWeight').value = '';
-            updateDisplay();
+    // عرض سجل أي تاريخ يختاره الأدمن من التقويم
+    function loadArchiveByDate() {
+        const selectedDate = document.getElementById('historyDatePicker').value;
+        const container = document.getElementById('archiveDetails');
+        const dayRecord = salesDatabase[selectedDate];
+
+        if (!dayRecord || dayRecord.orders.length === 0) {
+            container.innerHTML = `<p style="margin:5px 0; color:#777;">لا توجد مبيعات مسجلة بتاريخ <strong>${selectedDate}</strong>.</p>`;
+            return;
+        }
+
+        let rowsHtml = dayRecord.orders.map(o => `
+            <tr>
+                <td>#${o.orderNum}</td>
+                <td>${o.time}</td>
+                <td>${o.weight} كجم</td>
+                <td>${o.total.toFixed(2)}</td>
+            </tr>
+        `).join('');
+
+        container.innerHTML = `
+            <div><strong>ملخص يوم ${selectedDate}:</strong></div>
+            <div>إجمالي الوزن المباع: <strong>${dayRecord.soldWeight} كجم</strong> | المتبقي: <strong>${dayRecord.netWeight} كجم</strong></div>
+            <div>إجمالي الصندوق: <strong style="color:#27ae60;">${dayRecord.totalCash.toFixed(2)}</strong> (عدد الفواتير: ${dayRecord.orders.length})</div>
+            <div style="max-height: 180px; overflow-y: auto; margin-top: 8px;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>طلب</th>
+                            <th>الوقت</th>
+                            <th>الوزن</th>
+                            <th>المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // تصفير حسابات اليوم المحدد (للأدمن فقط)
+    function resetSelectedDay() {
+        if (!isAdmin) return;
+        const selectedDate = document.getElementById('historyDatePicker').value;
+        if (confirm(`هل أنت متأكد من تصفير جميع حسابات وأوزان تاريخ (${selectedDate})؟`)) {
+            salesDatabase[selectedDate] = {
+                netWeight: 0,
+                soldWeight: 0,
+                totalCash: 0,
+                orderCounter: 0,
+                orders: []
+            };
+            localStorage.setItem('babaSamiDB', JSON.stringify(salesDatabase));
+
+            if (selectedDate === todayKey) {
+                todayData = salesDatabase[todayKey];
+                document.getElementById('initialWeight').value = '';
+                updateDisplay();
+            }
+            loadArchiveByDate();
         }
     }
 </script>
