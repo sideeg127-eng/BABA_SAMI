@@ -50,7 +50,8 @@
         .btn-confirm { background-color: #2980b9; color: white; flex: 1; padding: 10px; }
         .error-msg { color: #c0392b; font-size: 13px; margin-top: 8px; text-align: center; display: none; }
 
-        /* تصميم الفاتورة الحرارية المطور */
+        #receipt-print { display: none; }
+
         @media print {
             body * { visibility: hidden; }
             #receipt-print, #receipt-print * { visibility: visible; }
@@ -67,13 +68,13 @@
                 font-family: 'Segoe UI', Tahoma, sans-serif;
                 color: #000;
                 box-sizing: border-box;
+                background: #fff;
             }
             .rcp-title {
                 font-size: 22px;
                 font-weight: 900;
                 text-align: center;
                 margin-bottom: 2px;
-                letter-spacing: 0.5px;
             }
             .rcp-subtitle {
                 font-size: 12px;
@@ -89,7 +90,6 @@
                 border: 1.5px dashed #000;
                 padding: 6px;
                 margin: 8px 0;
-                background-color: #f9f9f9;
             }
             .rcp-meta {
                 font-size: 13px;
@@ -218,8 +218,7 @@
     </div>
 </div>
 
-<!-- قالب الفاتورة المحدث للطباعة الحرارية -->
-<div id="receipt-print" style="display: none;">
+<div id="receipt-print">
     <div class="rcp-title">حلويات بابا سامي</div>
     <div class="rcp-subtitle">أجود أنواع الحلويات الشرقية والغربية</div>
 
@@ -272,17 +271,20 @@
     }
 
     function formatDisplayDate(dateStr) {
+        if (!dateStr || !dateStr.includes('-')) return '--/--/----';
         const parts = dateStr.split('-');
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function getFormattedPrintTime() {
-        return new Date().toLocaleTimeString('ar-EG', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: true
-        });
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'م' : 'ص';
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        return `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
     }
 
     function getSecondaryPassword() {
@@ -299,7 +301,14 @@
     const todayKey = getTodayKey();
 
     if (!salesDatabase[todayKey]) {
-        salesDatabase[todayKey] = { netWeight: 0, soldWeight: 0, totalCash: 0, pricePerKg: 0, orderCounter: 0, orders: [] };
+        salesDatabase[todayKey] = {
+            netWeight: 0,
+            soldWeight: 0,
+            totalCash: 0,
+            pricePerKg: 0,
+            orderCounter: 0,
+            orders: []
+        };
     }
 
     let todayData = salesDatabase[todayKey];
@@ -308,8 +317,12 @@
     function initApp() {
         document.getElementById('currentDateBadge').innerText = `تاريخ اليوم: ${formatDisplayDate(todayKey)}`;
         document.getElementById('historyDatePicker').value = todayKey;
-        if (todayData.netWeight > 0 || todayData.soldWeight > 0) document.getElementById('initialWeight').value = todayData.netWeight;
-        if (todayData.pricePerKg > 0) document.getElementById('pricePerKg').value = todayData.pricePerKg;
+        if (todayData.netWeight > 0 || todayData.soldWeight > 0) {
+            document.getElementById('initialWeight').value = todayData.netWeight;
+        }
+        if (todayData.pricePerKg > 0) {
+            document.getElementById('pricePerKg').value = todayData.pricePerKg;
+        }
         updateDisplay();
         loadArchiveByDate();
     }
@@ -383,20 +396,28 @@
     }
 
     function updateDisplay() {
-        document.getElementById('netWeightDisplay').innerText = todayData.netWeight.toFixed(2) + ' كجم';
-        document.getElementById('soldWeightDisplay').innerText = todayData.soldWeight.toFixed(2) + ' كجم';
-        document.getElementById('totalCashDisplay').innerText = todayData.totalCash.toFixed(2);
+        document.getElementById('netWeightDisplay').innerText = Number(todayData.netWeight || 0).toFixed(2) + ' كجم';
+        document.getElementById('soldWeightDisplay').innerText = Number(todayData.soldWeight || 0).toFixed(2) + ' كجم';
+        document.getElementById('totalCashDisplay').innerText = Number(todayData.totalCash || 0).toFixed(2);
     }
 
     function processSale(weight) {
-        if (todayData.pricePerKg <= 0) { alert('يرجى من الأدمن إدخال سعر الكيلو أولاً.'); return; }
-        if (todayData.netWeight < weight) { alert('الكمية المتبقية غير كافية!'); return; }
-        todayData.orderCounter++;
+        if (!todayData.pricePerKg || todayData.pricePerKg <= 0) {
+            alert('يرجى من الأدمن إدخال سعر الكيلو أولاً.');
+            return;
+        }
+        if (todayData.netWeight < weight) {
+            alert('الكمية المتبقية غير كافية!');
+            return;
+        }
+        todayData.orderCounter = (todayData.orderCounter || 0) + 1;
         const orderTotal = weight * todayData.pricePerKg;
         const printTimeNow = getFormattedPrintTime();
+
         todayData.netWeight -= weight;
         todayData.soldWeight += weight;
         todayData.totalCash += orderTotal;
+
         lastReceipt = {
             orderNum: todayData.orderCounter,
             date: todayKey,
@@ -405,7 +426,12 @@
             pricePerKg: todayData.pricePerKg,
             total: orderTotal
         };
+
+        if (!Array.isArray(todayData.orders)) {
+            todayData.orders = [];
+        }
         todayData.orders.push(lastReceipt);
+
         saveDatabase();
         updateDisplay();
         if (isAdmin) loadArchiveByDate();
@@ -414,16 +440,13 @@
 
     function processCustomSale() {
         const customW = parseFloat(document.getElementById('customWeight').value);
-        if (isNaN(customW) || customW <= 0) { alert('الرجاء إدخال وزن صحيح.'); return; }
+        if (isNaN(customW) || customW <= 0) {
+            alert('الرجاء إدخال وزن صحيح.');
+            return;
+        }
         processSale(customW);
         document.getElementById('customWeight').value = '';
     }
 
     function printReceipt(receiptData) {
-        const receiptDate = receiptData.date ? formatDisplayDate(receiptData.date) : formatDisplayDate(todayKey);
-        document.getElementById('print-order-num').innerText = `رقم الطلب: #${receiptData.orderNum}`;
-        document.getElementById('print-date').innerText = receiptDate;
-        document.getElementById('print-time').innerText = receiptData.time;
-        document.getElementById('print-weight').innerText = `${receiptData.weight} كجم`;
-        document.getElementById('print-price').innerText = receiptData.pricePerKg.toFixed(2);
-        document.getElementById('p
+  
