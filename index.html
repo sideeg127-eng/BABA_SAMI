@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة وطباعة فواتير الحلواني</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #d35400;
+            margin-top: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: #fdf2e9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #f5cba7;
+        }
+        .stat-box.full {
+            grid-column: span 2;
+            background: #eafaf1;
+            border-color: #a9dfbf;
+        }
+        .stat-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .shortcuts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-shortcut {
+            background-color: #e67e22;
+            color: white;
+        }
+        .btn-shortcut:hover {
+            background-color: #d35400;
+        }
+        .btn-print {
+            background-color: #27ae60;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-print:hover {
+            background-color: #219150;
+        }
+        .btn-reset {
+            background-color: #c0392b;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 14px;
+            padding: 8px;
+        }
+        #receipt {
+            display: none;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receipt, #receipt * {
+                visibility: visible;
+            }
+            #receipt {
+                display: block;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حلويات بابا سامي</h2>
+
+    <div class="input-group">
+        <label>إعداد الوزن الصافي الافتتاحي (كجم) وسعر الكيلو:</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="initialWeight" placeholder="الوزن الصافي (مثلاً 50)" step="0.01" onchange="setInitialData()">
+            <input type="number" id="pricePerKg" placeholder="سعر الكيلو" step="0.01" onchange="setInitialData()">
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-title">الوزن الصافي المتبقي</div>
+            <div class="stat-value" id="netWeightDisplay">0 كجم</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-title">إجمالي الوزن المباع</div>
+            <div class="stat-value" id="soldWeightDisplay">0 كجم</div>
+        </div>
+        <div class="stat-box full">
+            <div class="stat-title">مجموع الأموال المتوقعة في الصندوق</div>
+            <div class="stat-value" id="totalCashDisplay">0.00</div>
+        </div>
+    </div>
+
+    <label>اختصارات البيع السريع وطباعة الفاتورة:</label>
+    <div class="shortcuts">
+        <button class="btn-shortcut" onclick="sellItem(0.25)">ربع كيلو (0.25)</button>
+        <button class="btn-shortcut" onclick="sellItem(1)">1 كيلو</button>
+        <button class="btn-shortcut" onclick="sellItem(2)">2 كيلو</button>
+    </div>
+
+    <div class="input-group">
+        <label>أو أدخل وزن مخصص (كجم):</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="customWeight" placeholder="الوزن بالكيلو" step="0.01">
+            <button class="btn-shortcut" style="width: 40%;" onclick="sellCustom()">بيع</button>
+        </div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">طباعة آخر فاتورة</button>
+    <button class="btn-reset" onclick="resetDay()">تصفير حسابات اليوم</button>
+</div>
+
+<div id="receipt">
+    <h2>حلويات بابا سامي</h2>
+    <h3>رقم الطلب: #<span id="recOrderNum"></span></h3>
+    <p>--------------------------------</p>
+    <p>التاريخ: <span id="recDate"></span></p>
+    <p>الوزن المباع: <strong id="recWeight"></strong> كجم</p>
+    <p>سعر الكيلو: <strong id="recPrice"></strong></p>
+    <p>--------------------------------</p>
+    <h3>الإجمالي المطلوب: <span id="recTotal"></span></h3>
+    <p>شكراً لزيارتكم!</p>
+</div>
+
+<script>
+    let netWeight = parseFloat(localStorage.getItem('netWeight')) || 0;
+    let soldWeight = parseFloat(localStorage.getItem('soldWeight')) || 0;
+    let pricePerKg = parseFloat(localStorage.getItem('pricePerKg')) || 0;
+    let totalCash = parseFloat(localStorage.getItem('totalCash')) || 0;
+    let orderCounter = parseInt(localStorage.getItem('orderCounter')) || 0;
+
+    document.getElementById('initialWeight').value = netWeight || '';
+    document.getElementById('pricePerKg').value = pricePerKg || '';
+    updateDisplay();
+
+    function setInitialData() {
+        const initW = parseFloat(document.getElementById('initialWeight').value);
+        const price = parseFloat(document.getElementById('pricePerKg').value);
+        
+        if (!isNaN(initW)) {
+            netWeight = initW;
+            localStorage.setItem('netWeight', netWeight);
+        }
+        if (!isNaN(price)) {
+            pricePerKg = price;
+            localStorage.setItem('pricePerKg', pricePerKg);
+        }
+        updateDisplay();
+    }
+
+    function sellItem(weight) {
+        if (pricePerKg <= 0) {
+            alert('يرجى إدخال سعر الكيلو أولاً!');
+            return;
+        }
+        if (netWeight < weight) {
+            alert('الوزن الصافي المتبقي لا يكفي لإتمام هذه العملية!');
+            return;
+        }
+
+        orderCounter += 1;
+        const saleAmount = weight * pricePerKg;
+        netWeight = parseFloat((netWeight - weight).toFixed(3));
+        soldWeight = parseFloat((soldWeight + weight).toFixed(3));
+        totalCash = parseFloat((totalCash + saleAmount).toFixed(2));
+
+        saveData();
+        updateDisplay();
+        prepareReceipt(orderCounter, weight, saleAmount);
+        window.print();
+    }
+
+    function sellCustom() {
+        const customW = parseFloat(document.getElementById('customWeight').value);
+        if (isNaN(customW) || customW <= 0) {
+            alert('يرجى إدخال وزن صحيح.');
+            return;
+        }
+        sellItem(customW);
+        document.getElementById('customWeight').value = '';
+    }
+
+    function prepareReceipt(orderNum, weight, total) {
+        document.getElementById('recOrderNum').innerText = orderNum;
+        document.getElementById('recDate').innerText = new Date().toLocaleString('ar-EG');
+        document.getElementById('recWeight').innerText = weight;
+        document.getElementById('recPrice').innerText = pricePerKg;
+        document.getElementById('recTotal').innerText = total.toFixed(2);
+    }
+
+    function updateDisplay() {
+        document.getElementById('netWeightDisplay').innerText = netWeight + ' كجم';
+        document.getElementById('soldWeightDisplay').innerText = soldWeight + ' كجم';
+        document.getElementById('totalCashDisplay').innerText = totalCash.toFixed(2);
+    }
+
+    function saveData() {
+        localStorage.setItem('netWeight', netWeight);
+        localStorage.setItem('soldWeight', soldWeight);
+        localStorage.setItem('totalCash', totalCash);
+        localStorage.setItem('orderCounter', orderCounter);
+    }
+
+    function resetDay() {
+        if (confirm('هل أنت متأكد من تصفير جميع حسابات وأوزان اليوم؟')) {
+            netWeight = 0;
+            soldWeight = 0;
+            totalCash = 0;
+            orderCounter = 0;
+            localStorage.clear();
+            document.getElementById('initialWeight').value = '';
+            updateDisplay();
+        }
+    }
+</script>
+
+</body>
+</html>
